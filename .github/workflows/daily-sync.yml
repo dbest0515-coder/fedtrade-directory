@@ -1,0 +1,41 @@
+name: Daily SAM.gov Bid Sync
+
+on:
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch live SAM.gov opportunities
+        env:
+          SAM_API_KEY: ${{ secrets.SAM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/sync_sam.py
+
+      - name: Rebuild static directory HTML
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          STRIPE_CHECKOUT_URL: ${{ secrets.STRIPE_CHECKOUT_URL }}
+        run: python3 scripts/build_site.py
+
+      - name: Commit updated data and static pages
+        run: |
+          git config user.name "FedTrade Sync Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/bids.json public/
+          git diff --staged --quiet || git commit -m "chore: daily SAM.gov sync ($(date -u +%Y-%m-%d))"
+          git push
