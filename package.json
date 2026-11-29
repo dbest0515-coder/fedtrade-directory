@@ -1,0 +1,9 @@
+{
+  "name": "fedtrade-directory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomous SAM.gov Federal Trades & Facilities Bid Directory",
+  "dependencies": {
+    "stripe": "^17.0.0"
+  }
+}
