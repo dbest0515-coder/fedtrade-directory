@@ -10,6 +10,7 @@
   <url><loc>/states/az</loc></url>
   <url><loc>/states/ca</loc></url>
   <url><loc>/states/co</loc></url>
+  <url><loc>/states/dc</loc></url>
   <url><loc>/states/de-by</loc></url>
   <url><loc>/states/es-md</loc></url>
   <url><loc>/states/fl</loc></url>
@@ -42,4 +43,5 @@
   <url><loc>/states/vt</loc></url>
   <url><loc>/states/wa</loc></url>
   <url><loc>/states/wi</loc></url>
+  <url><loc>/states/wv</loc></url>
 </urlset>
