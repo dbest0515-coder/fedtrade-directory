@@ -6,10 +6,11 @@
   <url><loc>/trades/561720</loc></url>
   <url><loc>/trades/561210</loc></url>
   <url><loc>/states/ak</loc></url>
-  <url><loc>/states/ar</loc></url>
+  <url><loc>/states/al</loc></url>
   <url><loc>/states/az</loc></url>
   <url><loc>/states/ca</loc></url>
   <url><loc>/states/co</loc></url>
+  <url><loc>/states/co-bol</loc></url>
   <url><loc>/states/dc</loc></url>
   <url><loc>/states/de-by</loc></url>
   <url><loc>/states/es-md</loc></url>
@@ -18,12 +19,14 @@
   <url><loc>/states/hi</loc></url>
   <url><loc>/states/ia</loc></url>
   <url><loc>/states/il</loc></url>
+  <url><loc>/states/in</loc></url>
   <url><loc>/states/it-pn</loc></url>
   <url><loc>/states/jp-13</loc></url>
   <url><loc>/states/ks</loc></url>
   <url><loc>/states/ky</loc></url>
   <url><loc>/states/ma</loc></url>
   <url><loc>/states/md</loc></url>
+  <url><loc>/states/me</loc></url>
   <url><loc>/states/mt</loc></url>
   <url><loc>/states/mv-mle</loc></url>
   <url><loc>/states/nc</loc></url>
@@ -34,6 +37,7 @@
   <url><loc>/states/ny</loc></url>
   <url><loc>/states/oh</loc></url>
   <url><loc>/states/ok</loc></url>
+  <url><loc>/states/or</loc></url>
   <url><loc>/states/pa</loc></url>
   <url><loc>/states/pa-8</loc></url>
   <url><loc>/states/sc</loc></url>
