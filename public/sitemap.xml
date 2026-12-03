@@ -11,7 +11,6 @@
   <url><loc>/states/ca</loc></url>
   <url><loc>/states/co</loc></url>
   <url><loc>/states/co-bol</loc></url>
-  <url><loc>/states/dc</loc></url>
   <url><loc>/states/de-by</loc></url>
   <url><loc>/states/es-md</loc></url>
   <url><loc>/states/fl</loc></url>
@@ -22,15 +21,18 @@
   <url><loc>/states/in</loc></url>
   <url><loc>/states/it-pn</loc></url>
   <url><loc>/states/jp-13</loc></url>
+  <url><loc>/states/kr-48</loc></url>
   <url><loc>/states/ks</loc></url>
   <url><loc>/states/ky</loc></url>
   <url><loc>/states/ma</loc></url>
   <url><loc>/states/md</loc></url>
   <url><loc>/states/me</loc></url>
+  <url><loc>/states/mo</loc></url>
   <url><loc>/states/mt</loc></url>
   <url><loc>/states/mv-mle</loc></url>
   <url><loc>/states/nc</loc></url>
   <url><loc>/states/ne</loc></url>
+  <url><loc>/states/nh</loc></url>
   <url><loc>/states/nj</loc></url>
   <url><loc>/states/nm</loc></url>
   <url><loc>/states/nv</loc></url>
@@ -41,6 +43,7 @@
   <url><loc>/states/pa</loc></url>
   <url><loc>/states/pa-8</loc></url>
   <url><loc>/states/sc</loc></url>
+  <url><loc>/states/sg-01</loc></url>
   <url><loc>/states/tn</loc></url>
   <url><loc>/states/tx</loc></url>
   <url><loc>/states/va</loc></url>
