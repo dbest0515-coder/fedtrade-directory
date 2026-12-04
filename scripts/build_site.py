@@ -12,13 +12,33 @@ import html
 import json
 import os
 import shutil
+from urllib.parse import urlsplit
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT, "data")
 PUBLIC_DIR = os.path.join(ROOT, "public")
 
 SITE_NAME = os.environ.get("SITE_NAME", "FedTrade Bids")
-SITE_URL = os.environ.get("SITE_URL", "https://fedtrade-directory.vercel.app").rstrip("/")
+DEFAULT_SITE_URL = "https://fedtrade-directory.vercel.app"
+
+
+def site_origin():
+    # GitHub Actions passes an empty string when the repository variable is unset.
+    origin = (os.environ.get("SITE_URL", "").strip() or DEFAULT_SITE_URL).rstrip("/")
+    url = urlsplit(origin)
+    if (url.scheme not in {"https", "http"} or not url.hostname or url.username
+            or url.password or url.path or url.query or url.fragment
+            or any(char.isspace() for char in origin)):
+        raise ValueError("SITE_URL must be an absolute HTTP(S) origin")
+    return origin
+
+
+SITE_URL = site_origin()
+US_STATE_CODES = set("""
+AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN
+MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT
+VA WA WV WI WY DC
+""".split())
 STRIPE_CHECKOUT_URL = os.environ.get("STRIPE_CHECKOUT_URL", "#get-featured")
 
 NAICS_META = {
@@ -336,7 +356,9 @@ def main():
         shutil.rmtree(PUBLIC_DIR)
     os.makedirs(PUBLIC_DIR, exist_ok=True)
 
-    states = sorted({b["state"] for b in bids if b.get("state")})
+    location_codes = {b["state"] for b in bids if b.get("state")}
+    states = sorted(location_codes & US_STATE_CODES)
+    other_locations = sorted(location_codes - US_STATE_CODES)
     set_asides = sorted({b["setAside"] for b in bids if b.get("setAside")})
 
     sample_banner = (
@@ -356,7 +378,14 @@ def main():
         </a>
         """)
 
-    state_options = "".join(f'<option value="{esc(s)}">{esc(s)}</option>' for s in states)
+    def location_options(label, codes):
+        if not codes:
+            return ""
+        options = "".join(f'<option value="{esc(code)}">{esc(code)}</option>' for code in codes)
+        return f'<optgroup label="{esc(label)}">{options}</optgroup>'
+
+    state_options = location_options("U.S. states and D.C.", states)
+    state_options += location_options("Other locations", other_locations)
     sa_options = '<option value="OPEN">Open / Unrestricted</option>' + "".join(
         f'<option value="{esc(s)}">{esc(s)}</option>' for s in set_asides
     )
@@ -371,7 +400,7 @@ def main():
     home_body = f"""
     <section class="hero">
       <h1>Live Federal Building Trades &amp; Facilities Solicitations</h1>
-      <p>Daily-synced SAM.gov opportunities for commercial HVAC, plumbing, electrical, janitorial, and facilities maintenance contractors—filtered by NAICS, state, and small-business set-aside.</p>
+      <p>Daily-synced SAM.gov opportunities for commercial HVAC, plumbing, electrical, janitorial, and facilities maintenance contractors—filtered by NAICS, location, and small-business set-aside.</p>
       <div class="meta-bar">
         <span><strong>{len(bids)}</strong> active solicitations</span>
         <span>Updated: {esc(updated_at)}</span>
@@ -392,7 +421,7 @@ def main():
       <div class="controls">
         <input id="q" type="search" placeholder="Search keyword, city, or agency (e.g. VA Hospital, HVAC)...">
         <select id="f-trade"><option value="">All Trades</option>{trade_options}</select>
-        <select id="f-state"><option value="">All States</option>{state_options}</select>
+        <select id="f-state" aria-label="Location"><option value="">All Locations</option>{state_options}</select>
         <select id="f-sa"><option value="">All Set-Asides</option>{sa_options}</select>
       </div>
       <p id="visible-count" style="font-size:13px;color:var(--muted);margin:0 0 10px;">{len(bids)} active solicitations shown</p>
@@ -400,7 +429,7 @@ def main():
     </section>
 
     <section class="section">
-      <h2>Browse by State</h2>
+      <h2>Browse by U.S. State or D.C.</h2>
       <div class="state-pills">{state_pills}</div>
     </section>
     """
