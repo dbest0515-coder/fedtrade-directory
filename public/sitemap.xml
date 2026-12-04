@@ -13,7 +13,9 @@
   <url><loc>/states/co-bol</loc></url>
   <url><loc>/states/de-by</loc></url>
   <url><loc>/states/es-md</loc></url>
+  <url><loc>/states/et-aa</loc></url>
   <url><loc>/states/fl</loc></url>
+  <url><loc>/states/ga</loc></url>
   <url><loc>/states/gr-i</loc></url>
   <url><loc>/states/hi</loc></url>
   <url><loc>/states/ia</loc></url>
@@ -31,6 +33,7 @@
   <url><loc>/states/mt</loc></url>
   <url><loc>/states/mv-mle</loc></url>
   <url><loc>/states/nc</loc></url>
+  <url><loc>/states/nd</loc></url>
   <url><loc>/states/ne</loc></url>
   <url><loc>/states/nh</loc></url>
   <url><loc>/states/nj</loc></url>
@@ -38,7 +41,6 @@
   <url><loc>/states/nv</loc></url>
   <url><loc>/states/ny</loc></url>
   <url><loc>/states/oh</loc></url>
-  <url><loc>/states/ok</loc></url>
   <url><loc>/states/or</loc></url>
   <url><loc>/states/pa</loc></url>
   <url><loc>/states/pa-8</loc></url>
@@ -51,4 +53,5 @@
   <url><loc>/states/wa</loc></url>
   <url><loc>/states/wi</loc></url>
   <url><loc>/states/wv</loc></url>
+  <url><loc>/states/wy</loc></url>
 </urlset>
