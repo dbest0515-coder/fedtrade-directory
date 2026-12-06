@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-05T18:38:58Z",
+  "updatedAt": "2026-12-06T18:34:20Z",
   "isSampleData": false,
-  "totalActive": 164,
+  "totalActive": 161,
   "bids": [
     {
       "noticeId": "dc256b2991d9467e90941ee1c3188cb7",
@@ -1959,23 +1959,6 @@
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in 0, TN (SBA)."
     },
     {
-      "noticeId": "efa5de2516754632acd4138308552371",
-      "solicitationNumber": "W9127N27BA007",
-      "title": "John Day Dam Powerhouse HVAC Upgrades (W9127N27BA007)",
-      "naicsCode": "238220",
-      "tradeLabel": "Plumbing, Heating & HVAC",
-      "noticeType": "Solicitation",
-      "setAside": "",
-      "setAsideDesc": "",
-      "state": "",
-      "city": "",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-11-05",
-      "responseDeadline": "2026-12-28",
-      "samUrl": "https://sam.gov/workspace/contract/opp/efa5de2516754632acd4138308552371/view",
-      "aiSummary": "Plumbing, Heating & HVAC solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition)."
-    },
-    {
       "noticeId": "18ec73f48d0b4246a2224ef8d3d09c99",
       "solicitationNumber": "36C25727R0029",
       "title": "Replace B28 AHU 1, 4, 18, 9A, 9B, OR Chiller",
@@ -2569,40 +2552,6 @@
       "responseDeadline": "2027-12-23",
       "samUrl": "https://sam.gov/workspace/contract/opp/24738bbdd3454941ad68330d2b00f3df/view",
       "aiSummary": "Plumbing, Heating & HVAC solicitation from DEPT OF DEFENSE in DE-BY (NONE)."
-    },
-    {
-      "noticeId": "c92829aa0ede4e6b9e558f5d8dfa82e8",
-      "solicitationNumber": "19GR1027Q0002",
-      "title": "EUR/ATHENS - Janitorial Services for ARTRANS",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Presolicitation",
-      "setAside": "",
-      "setAsideDesc": "",
-      "state": "",
-      "city": "Keratsini",
-      "agency": "STATE, DEPARTMENT OF",
-      "postedDate": "2026-11-05",
-      "responseDeadline": "",
-      "samUrl": "https://sam.gov/workspace/contract/opp/c92829aa0ede4e6b9e558f5d8dfa82e8/view",
-      "aiSummary": "Janitorial Services solicitation from STATE, DEPARTMENT OF in Keratsini (Open competition)."
-    },
-    {
-      "noticeId": "c26c9d40978b43e5a4f1f641de4e243c",
-      "solicitationNumber": "W912WJ27QA007",
-      "title": "Janitorial Services, Cape Cod Canal, Buzzards Bay, MA",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Presolicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "",
-      "city": "",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-11-10",
-      "responseDeadline": "",
-      "samUrl": "https://sam.gov/workspace/contract/opp/c26c9d40978b43e5a4f1f641de4e243c/view",
-      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
       "noticeId": "c0b5852eb31841d5a08b2d85e1a0bec9",
