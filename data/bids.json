@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-12T03:03:02Z",
+  "updatedAt": "2026-12-13T01:50:46Z",
   "isSampleData": false,
-  "totalActive": 164,
+  "totalActive": 165,
   "bids": [
     {
       "noticeId": "c355d58bb7ab4a2192559a967c98f38c",
@@ -497,23 +497,6 @@
       "aiSummary": "Plumbing, Heating & HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Dallas, TX (SDVOSBC)."
     },
     {
-      "noticeId": "37e1ff47fb354ecd85826ee3cc18df05",
-      "solicitationNumber": "36C25027B0002_1",
-      "title": "Z1DA--Project No. 583-22-106- Replace Electrical Panels & Expand  Distribution.",
-      "naicsCode": "238210",
-      "tradeLabel": "Electrical & Wiring",
-      "noticeType": "Solicitation",
-      "setAside": "SDVOSBC",
-      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
-      "state": "IN",
-      "city": "",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
-      "postedDate": "2026-12-09",
-      "responseDeadline": "2026-12-16",
-      "samUrl": "https://sam.gov/workspace/contract/opp/37e1ff47fb354ecd85826ee3cc18df05/view",
-      "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in IN (SDVOSBC)."
-    },
-    {
       "noticeId": "d2c8f758627d45168bc79a82f2a4cc05",
       "solicitationNumber": "36C24527Q0061",
       "title": "J065-- HVAC upgrades at VA Loch Raven location",
@@ -597,6 +580,23 @@
       "responseDeadline": "2026-12-16",
       "samUrl": "https://sam.gov/workspace/contract/opp/c87be49baf3a4c0186b8859790fb6265/view",
       "aiSummary": "Janitorial Services solicitation from COMMERCE, DEPARTMENT OF in US Federal Facility (SBA)."
+    },
+    {
+      "noticeId": "26043c17dcf24b7cb8cc682c880ae508",
+      "solicitationNumber": "36C25027B0002_1",
+      "title": "Z1DA--Project No. 583-22-106- Replace Electrical Panels & Expand  Distribution.",
+      "naicsCode": "238210",
+      "tradeLabel": "Electrical & Wiring",
+      "noticeType": "Solicitation",
+      "setAside": "SDVOSBC",
+      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+      "state": "IN",
+      "city": "",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "postedDate": "2026-12-12",
+      "responseDeadline": "2026-12-16",
+      "samUrl": "https://sam.gov/workspace/contract/opp/26043c17dcf24b7cb8cc682c880ae508/view",
+      "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in IN (SDVOSBC)."
     },
     {
       "noticeId": "df30334c5a5a4765b4fa4408d4e43a5c",
@@ -784,6 +784,23 @@
       "responseDeadline": "2026-12-17",
       "samUrl": "https://sam.gov/workspace/contract/opp/6145fc36c65141b48b4bb8eb873f4913/view",
       "aiSummary": "Janitorial Services solicitation from COMMERCE, DEPARTMENT OF in North Platte, NE (SBA)."
+    },
+    {
+      "noticeId": "0ae71935fb9a44c7b27a10c93b5f9dae",
+      "solicitationNumber": "70ZL26-27-ASCW-CylinderRentalServices",
+      "title": "USCG Air Station Clearwater Cylinder Rental Services",
+      "naicsCode": "561210",
+      "tradeLabel": "Facilities Support Services",
+      "noticeType": "Combined Synopsis/Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "FL",
+      "city": "Clearwater",
+      "agency": "HOMELAND SECURITY, DEPARTMENT OF",
+      "postedDate": "2026-12-12",
+      "responseDeadline": "2026-12-17",
+      "samUrl": "https://sam.gov/workspace/contract/opp/0ae71935fb9a44c7b27a10c93b5f9dae/view",
+      "aiSummary": "Facilities Support Services solicitation from HOMELAND SECURITY, DEPARTMENT OF in Clearwater, FL (SBA)."
     },
     {
       "noticeId": "e24d76dbad79413d8c19a35d049ebf3f",
@@ -1313,23 +1330,6 @@
       "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
-      "noticeId": "3489012f482e48e1be7b9ad97e3fab48",
-      "solicitationNumber": "FA520927Q0006",
-      "title": "Maintenance & cleaning Services at Combat Arms Range, Yokota AB, Japan",
-      "naicsCode": "561210",
-      "tradeLabel": "Facilities Support Services",
-      "noticeType": "Presolicitation",
-      "setAside": "NONE",
-      "setAsideDesc": "No Set aside used",
-      "state": "JP-13",
-      "city": "Tokyo",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-11-12",
-      "responseDeadline": "2026-12-23",
-      "samUrl": "https://sam.gov/workspace/contract/opp/3489012f482e48e1be7b9ad97e3fab48/view",
-      "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Tokyo, JP-13 (NONE)."
-    },
-    {
       "noticeId": "07ff3b1a51fb45269bfcc677960441a0",
       "solicitationNumber": "36C25626R0131",
       "title": "CON | Z2DA | REPLACE CHILLER 1 B104 | 580-24-111 | AMEND 001",
@@ -1651,23 +1651,6 @@
       "responseDeadline": "2026-12-31",
       "samUrl": "https://sam.gov/workspace/contract/opp/b11907ac49bc423d864005e98aa9c02e/view",
       "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition)."
-    },
-    {
-      "noticeId": "2af01fdbb5af425da3127ce79f3a1d61",
-      "solicitationNumber": "36C24226R0127",
-      "title": "Y1DA--561-24-600 Upgrade Mechanical Systems-C Level",
-      "naicsCode": "238220",
-      "tradeLabel": "Plumbing, Heating & HVAC",
-      "noticeType": "Presolicitation",
-      "setAside": "SDVOSBC",
-      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
-      "state": "NJ",
-      "city": "East Orange",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
-      "postedDate": "2026-11-12",
-      "responseDeadline": "2027-01-04",
-      "samUrl": "https://sam.gov/workspace/contract/opp/2af01fdbb5af425da3127ce79f3a1d61/view",
-      "aiSummary": "Plumbing, Heating & HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in East Orange, NJ (SDVOSBC)."
     },
     {
       "noticeId": "5b7d1dbe3eb641f3b7a2a1e3ed55ca26",
@@ -2231,6 +2214,23 @@
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Prudhoe Bay, AK (8A)."
     },
     {
+      "noticeId": "8f1306b6697741a1aaacecc6fa5d71c0",
+      "solicitationNumber": "N4008527R0062",
+      "title": "Facility Investment Services for Marine Corp Air Station (MCAS) Cherry Point North Carolina and outlying fields Bogue, Atlantic, BT 11 and BT 9",
+      "naicsCode": "561210",
+      "tradeLabel": "Facilities Support Services",
+      "noticeType": "Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "NC",
+      "city": "Cherry Point",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-12",
+      "responseDeadline": "2027-01-11",
+      "samUrl": "https://sam.gov/workspace/contract/opp/8f1306b6697741a1aaacecc6fa5d71c0/view",
+      "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Cherry Point, NC (SBA)."
+    },
+    {
       "noticeId": "efe2e906d6c340b08bc1b3db2755b738",
       "solicitationNumber": "N0025327Q0007",
       "title": "Bldg. 1074 Electrical",
@@ -2484,6 +2484,23 @@
       "responseDeadline": "2027-01-29",
       "samUrl": "https://sam.gov/workspace/contract/opp/2215fb6809c842bdb788e0deae7327b8/view",
       "aiSummary": "Electrical & Wiring solicitation from HEALTH AND HUMAN SERVICES, DEPARTMENT OF in Pine Ridge, SD (ISBEE)."
+    },
+    {
+      "noticeId": "c93b016264554f9c8072c24d3e042697",
+      "solicitationNumber": "19AQMM27R0006",
+      "title": "FIRE ALARM  REPLACEMENT IDIQ",
+      "naicsCode": "238210",
+      "tradeLabel": "Electrical & Wiring",
+      "noticeType": "Presolicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "VA",
+      "city": "3245",
+      "agency": "STATE, DEPARTMENT OF",
+      "postedDate": "2026-12-11",
+      "responseDeadline": "2027-01-31",
+      "samUrl": "https://sam.gov/workspace/contract/opp/c93b016264554f9c8072c24d3e042697/view",
+      "aiSummary": "Electrical & Wiring solicitation from STATE, DEPARTMENT OF in 3245, VA (SBA)."
     },
     {
       "noticeId": "64433dceced349359a7319498e7fe6be",
