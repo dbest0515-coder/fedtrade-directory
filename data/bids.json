@@ -1,25 +1,8 @@
 {
-  "updatedAt": "2026-12-13T01:50:46Z",
+  "updatedAt": "2026-12-14T01:35:54Z",
   "isSampleData": false,
-  "totalActive": 165,
+  "totalActive": 162,
   "bids": [
-    {
-      "noticeId": "c355d58bb7ab4a2192559a967c98f38c",
-      "solicitationNumber": "19SP5027Q0003",
-      "title": "Cleaning of MSGR guard and Embassy support staff assigned areas",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Solicitation",
-      "setAside": "NONE",
-      "setAsideDesc": "No Set aside used",
-      "state": "ES-MD",
-      "city": "Madrid",
-      "agency": "STATE, DEPARTMENT OF",
-      "postedDate": "2026-11-13",
-      "responseDeadline": "2026-12-14",
-      "samUrl": "https://sam.gov/workspace/contract/opp/c355d58bb7ab4a2192559a967c98f38c/view",
-      "aiSummary": "Janitorial Services solicitation from STATE, DEPARTMENT OF in Madrid, ES-MD (NONE)."
-    },
     {
       "noticeId": "cdc2ecbe9da74823a3be96e7f6e7f60d",
       "solicitationNumber": "19SP5027Q0003-Amendment1-QA1",
@@ -223,23 +206,6 @@
       "responseDeadline": "2026-12-14",
       "samUrl": "https://sam.gov/workspace/contract/opp/bbaf509cdd1a4be6965e580c4478d27b/view",
       "aiSummary": "Plumbing, Heating & HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Fresno, CA (SDVOSBC)."
-    },
-    {
-      "noticeId": "e0b8cfa7790d45acaf66467b7a41ecac",
-      "solicitationNumber": "140A1627Q0110",
-      "title": "N. Cheyenne Busby JDC Sewer Upgrade",
-      "naicsCode": "238220",
-      "tradeLabel": "Plumbing, Heating & HVAC",
-      "noticeType": "Combined Synopsis/Solicitation",
-      "setAside": "ISBEE",
-      "setAsideDesc": "Indian Small Business Economic Enterprise",
-      "state": "",
-      "city": "",
-      "agency": "INTERIOR, DEPARTMENT OF THE",
-      "postedDate": "2026-11-13",
-      "responseDeadline": "2026-12-15",
-      "samUrl": "https://sam.gov/workspace/contract/opp/e0b8cfa7790d45acaf66467b7a41ecac/view",
-      "aiSummary": "Plumbing, Heating & HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE)."
     },
     {
       "noticeId": "14a9fdd8e89c4f4facf3fde95bcd1c94",
@@ -2603,23 +2569,6 @@
       "responseDeadline": "2027-03-01",
       "samUrl": "https://sam.gov/workspace/contract/opp/3139fb66e9dc4919b76a4025b0f95e54/view",
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
-    },
-    {
-      "noticeId": "c0b5852eb31841d5a08b2d85e1a0bec9",
-      "solicitationNumber": "N6247026R0017",
-      "title": "Base Operations Support Services For NSA Annapolis and US Naval Academy, Annapolis, Maryland",
-      "naicsCode": "561210",
-      "tradeLabel": "Facilities Support Services",
-      "noticeType": "Presolicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "MD",
-      "city": "Annapolis",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-11-13",
-      "responseDeadline": "",
-      "samUrl": "https://sam.gov/workspace/contract/opp/c0b5852eb31841d5a08b2d85e1a0bec9/view",
-      "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Annapolis, MD (SBA)."
     },
     {
       "noticeId": "89cdf87d2e794d37a55b42ce5ed00f51",
