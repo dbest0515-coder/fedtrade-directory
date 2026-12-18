@@ -6,13 +6,23 @@ Reads data/bids.json and data/featured_vendors.json and generates:
   - public/trades/<naics>/index.html (SEO hub per NAICS trade)
   - public/states/<state>/index.html (SEO hub per state with active bids)
   - public/sitemap.xml & public/robots.txt
+
+Only notices that bid_status.py confirms as active U.S. results are listed.
+Expired, overseas, superseded and uncertain notices stay in data/bids.json but
+are left out of every page, with a count of what was held back.
 """
 
+import datetime
 import html
 import json
 import os
+import re
 import shutil
+import sys
 from urllib.parse import urlsplit
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bid_status import US_STATES, bucket_counts, classify, parse_deadline, parse_now, site_sections  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA_DIR = os.path.join(ROOT, "data")
@@ -34,11 +44,21 @@ def site_origin():
 
 
 SITE_URL = site_origin()
-US_STATE_CODES = set("""
-AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN
-MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT
-VA WA WV WI WY DC
+US_STATE_CODES = US_STATES
+
+# State hub URLs that were live at commit e75abaa (2026-12-17). These pages
+# are always built, even with no notices, so published links never return
+# 404. States published later are kept through the existing public/ folders.
+PUBLISHED_STATE_HUBS = frozenset("""
+AK AR AZ CA CO DC FL IA ID IL IN KS KY MD ME MO NC NE NH NJ NM NY OR PA RI
+SC SD TN TX VA VT WA WI WV WY
 """.split())
+
+
+def build_clock():
+    # FEDTRADE_NOW pins the clock for tests and reproducible local builds.
+    override = os.environ.get("FEDTRADE_NOW", "").strip()
+    return parse_now(override) if override else datetime.datetime.now(datetime.timezone.utc)
 STRIPE_CHECKOUT_URL = os.environ.get("STRIPE_CHECKOUT_URL", "#get-featured")
 
 NAICS_META = {
@@ -172,6 +192,10 @@ td {
 }
 .bid-title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
 .bid-summary { font-size: 13px; color: var(--muted); }
+.section-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+.badge-wait { background: #eef2ff; color: #3730a3; }
+.badge-check { background: #fffbeb; color: #92400e; }
+table.secondary { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .state-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .state-pill {
@@ -298,9 +322,21 @@ def render_vendors(vendors: list) -> str:
     """
 
 
-def render_bids_table(bids: list) -> str:
+SNAPSHOT_SCOPE = (
+    "This snapshot covers notices posted on SAM.gov in the last 30 days under NAICS "
+    "238220, 238210, 561720 and 561210, refreshed once a day. Other open opportunities "
+    "may exist; search SAM.gov directly before deciding."
+)
+
+
+def render_empty(where: str = "") -> str:
+    return (f'<div class="empty-state"><p><strong>No confirmed open bids{esc(where)} in this snapshot.</strong></p>'
+            f'<p style="font-size:13px;color:var(--muted);">{esc(SNAPSHOT_SCOPE)}</p></div>')
+
+
+def render_bids_table(bids: list, where: str = "") -> str:
     if not bids:
-        return "<p>No active solicitations match this filter yet. Check back after the next daily SAM.gov sync.</p>"
+        return render_empty(where)
     rows = []
     for b in bids:
         search_blob = f"{b.get('title','')} {b.get('agency','')} {b.get('city','')} {b.get('state','')} {b.get('naicsCode','')} {b.get('setAside','')}".lower()
@@ -315,7 +351,7 @@ def render_bids_table(bids: list) -> str:
           <td class="nowrap"><a href="/trades/{esc(b.get('naicsCode'))}">{esc(b.get('naicsCode'))}</a></td>
           <td class="nowrap">{esc(loc)}</td>
           <td class="hide-sm nowrap">{sa_badge}</td>
-          <td class="nowrap">{esc(b.get('responseDeadline') or 'See SAM')}</td>
+          <td class="nowrap">{esc(display_deadline(b))}</td>
         </tr>
         """)
     return f"""
@@ -334,6 +370,91 @@ def render_bids_table(bids: list) -> str:
     """
 
 
+def _location(b) -> str:
+    return ", ".join(p for p in [b.get("city"), b.get("state")] if p) or "U.S. (state not listed)"
+
+
+def _sam_link(b) -> str:
+    return (f'<a class="bid-title" href="{esc(b.get("samUrl"))}" target="_blank" '
+            f'rel="noopener noreferrer">{esc(b.get("title"))}</a>')
+
+
+def render_upcoming(items: list) -> str:
+    """Presolicitations: shown apart from open bids, never counted as open."""
+    if not items:
+        return ""
+    rows = "".join(f"""
+        <tr>
+          <td>{_sam_link(b)}<div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="{esc(b.get('samUrl'))}" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/{esc(b.get('naicsCode'))}">{esc(b.get('naicsCode'))}</a></td>
+          <td class="nowrap">{esc(_location(b))}</td>
+          <td class="nowrap">{esc(b.get('responseDeadline') or 'Not listed')}</td>
+        </tr>""" for b in items)
+    return f"""
+    <section class="section" id="upcoming">
+      <h2>Upcoming: Not Accepting Bids Yet ({len(items)})</h2>
+      <p class="section-note">Presolicitations announce work an agency plans to put out for bid. They are not accepting bids yet and are not counted as open bids. Follow them on SAM.gov for the solicitation.</p>
+      <table class="secondary">
+        <thead><tr><th>Presolicitation</th><th>NAICS</th><th>Location</th><th>Response date on SAM.gov</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+    </section>
+    """
+
+
+def render_check_deadline(items: list) -> str:
+    """Solicitations whose date lacks a closing time or time zone."""
+    if not items:
+        return ""
+    rows = "".join(f"""
+        <tr>
+          <td>{_sam_link(b)}<div class="bid-summary"><span class="badge badge-check">Check deadline on SAM.gov</span> <a href="{esc(b.get('samUrl'))}" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/{esc(b.get('naicsCode'))}">{esc(b.get('naicsCode'))}</a></td>
+          <td class="nowrap">{esc(_location(b))}</td>
+          <td>{esc(b.get('responseDeadline'))}<div class="bid-summary">Closing time and time zone not given</div></td>
+        </tr>""" for b in items)
+    return f"""
+    <section class="section" id="check-deadline">
+      <h2>Check Deadline on SAM.gov ({len(items)})</h2>
+      <p class="section-note">These solicitations report a response date without a closing time or time zone, so they may or may not still be accepting responses. They are not counted as open bids. Confirm the exact deadline on SAM.gov before relying on them.</p>
+      <table class="secondary">
+        <thead><tr><th>Solicitation</th><th>NAICS</th><th>Location</th><th>Reported response date</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+    </section>
+    """
+
+
+def display_deadline(b) -> str:
+    raw = b.get("responseDeadlineRaw") or ""
+    kind, _, _ = parse_deadline(raw)
+    if kind == "exact":
+        # Show the agency's own local time and offset, as SAM.gov sent it.
+        m = re.search(r"(Z|[+-]\d{2}(?::?\d{2})?)$", raw.strip())
+        zone = "UTC" if m.group(1) == "Z" else f"UTC{m.group(1)}"
+        return f"{raw[:10]} {raw[11:16]} {zone}"
+    return b.get("responseDeadline") or "See SAM"
+
+
+def render_held_back(counts: dict) -> str:
+    parts = []
+    labels = [
+        ("expired", "past their response deadline"),
+        ("overseas", "performed outside the U.S."),
+        ("presolicitation", "presolicitations (not yet accepting bids)"),
+        ("not_a_bid", "award, cancelled or other non-bid notices"),
+        ("sam_inactive", "archived on SAM.gov"),
+        ("needs_review", "missing or ambiguous type, deadline or location (check SAM.gov)"),
+    ]
+    for key, label in labels:
+        if counts.get(key):
+            parts.append(f"{counts[key]} {label}")
+    if not parts:
+        return ""
+    return ('<p class="held-back" style="font-size:13px;color:var(--muted);margin:0 0 10px;">'
+            f"Not in the open-bid list: {esc('; '.join(parts))}.</p>")
+
+
 def write_file(rel_path: str, content: str):
     full = os.path.join(PUBLIC_DIR, rel_path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -347,10 +468,23 @@ def main():
     with open(os.path.join(DATA_DIR, "featured_vendors.json"), encoding="utf-8") as f:
         vendors_payload = json.load(f)
 
-    bids = bids_payload.get("bids", [])
+    all_bids = bids_payload.get("bids", [])
+    classified = classify(all_bids, build_clock())
+    counts = bucket_counts(classified)
+    # Every page below lists confirmed-active U.S. notices only.
+    bids, upcoming, check_deadline = site_sections(classified)
     vendors = vendors_payload.get("vendors", [])
     updated_at = bids_payload.get("updatedAt", "")
     is_sample = bids_payload.get("isSampleData", False)
+
+    # Keep every state hub URL that already exists, even when it has no
+    # confirmed open bids today, so published links do not start returning 404.
+    existing_hubs = set()
+    states_dir = os.path.join(PUBLIC_DIR, "states")
+    if os.path.isdir(states_dir):
+        existing_hubs = {d.upper() for d in os.listdir(states_dir)
+                         if d.upper() in US_STATE_CODES
+                         and os.path.isfile(os.path.join(states_dir, d, "index.html"))}
 
     if os.path.exists(PUBLIC_DIR):
         shutil.rmtree(PUBLIC_DIR)
@@ -358,6 +492,8 @@ def main():
 
     location_codes = {b["state"] for b in bids if b.get("state")}
     states = sorted(location_codes & US_STATE_CODES)
+    # Active notices can also be in U.S. territories (or have a U.S. country
+    # code but no state); they are listed but get no state hub.
     other_locations = sorted(location_codes - US_STATE_CODES)
     set_asides = sorted({b["setAside"] for b in bids if b.get("setAside")})
 
@@ -385,16 +521,18 @@ def main():
         return f'<optgroup label="{esc(label)}">{options}</optgroup>'
 
     state_options = location_options("U.S. states and D.C.", states)
-    state_options += location_options("Other locations", other_locations)
+    state_options += location_options("Other U.S. locations", other_locations)
     sa_options = '<option value="OPEN">Open / Unrestricted</option>' + "".join(
         f'<option value="{esc(s)}">{esc(s)}</option>' for s in set_asides
     )
     trade_options = "".join(
         f'<option value="{code}">{code} — {esc(meta["name"])}</option>' for code, meta in NAICS_META.items()
     )
+    # Every published hub stays linked, including states with no open bids today.
+    hub_states = sorted(set(states) | existing_hubs | PUBLISHED_STATE_HUBS)
     state_pills = "".join(
         f'<a class="state-pill" href="/states/{s.lower()}">{esc(s)} ({sum(1 for b in bids if b.get("state") == s)})</a>'
-        for s in states
+        for s in hub_states
     )
 
     home_body = f"""
@@ -403,6 +541,7 @@ def main():
       <p>Daily-synced SAM.gov opportunities for commercial HVAC, plumbing, electrical, janitorial, and facilities maintenance contractors—filtered by NAICS, location, and small-business set-aside.</p>
       <div class="meta-bar">
         <span><strong>{len(bids)}</strong> active solicitations</span>
+        <span>{len(upcoming)} upcoming · {len(check_deadline)} to check on SAM.gov (listed separately, not counted as open)</span>
         <span>Updated: {esc(updated_at)}</span>
         <span>Source: Official SAM.gov v2 API</span>
       </div>
@@ -416,7 +555,7 @@ def main():
 
     {render_vendors(vendors)}
 
-    <section class="section">
+    <section class="section" id="open-bids">
       <h2>Filter Active Solicitations</h2>
       <div class="controls">
         <input id="q" type="search" placeholder="Search keyword, city, or agency (e.g. VA Hospital, HVAC)...">
@@ -425,10 +564,14 @@ def main():
         <select id="f-sa"><option value="">All Set-Asides</option>{sa_options}</select>
       </div>
       <p id="visible-count" style="font-size:13px;color:var(--muted);margin:0 0 10px;">{len(bids)} active solicitations shown</p>
+      {render_held_back(counts)}
       {render_bids_table(bids)}
     </section>
 
-    <section class="section">
+    {render_upcoming(upcoming)}
+    {render_check_deadline(check_deadline)}
+
+    <section class="section" id="state-links">
       <h2>Browse by U.S. State or D.C.</h2>
       <div class="state-pills">{state_pills}</div>
     </section>
@@ -458,10 +601,12 @@ def main():
           <div class="meta-bar"><span><strong>{len(tbids)}</strong> active bids</span><span>Updated: {esc(updated_at)}</span></div>
         </section>
         {render_vendors(tvendors)}
-        <section class="section">
+        <section class="section" id="open-bids">
           <h2>Active NAICS {code} Opportunities</h2>
-          {render_bids_table(tbids)}
+          {render_bids_table(tbids, f" for NAICS {code}")}
         </section>
+        {render_upcoming([b for b in upcoming if b.get("naicsCode") == code])}
+        {render_check_deadline([b for b in check_deadline if b.get("naicsCode") == code])}
         """
         write_file(
             f"trades/{code}/index.html",
@@ -474,9 +619,11 @@ def main():
         )
         sitemap_urls.append(f"{SITE_URL}/trades/{code}")
 
-    # 3. State pages (only generated for states with active bids to avoid thin pages)
-    for st in states:
+    # 3. State pages: states with confirmed open bids, plus every hub that was
+    # already published (new hubs are only created for states with open bids).
+    for st in hub_states:
         sbids = [b for b in bids if b.get("state") == st]
+        state_counts = bucket_counts([c for c in classified if c["record"].get("state") == st])
         body = f"""
         <section class="hero">
           <span class="badge">State Hub · {esc(st)}</span>
@@ -485,10 +632,13 @@ def main():
           <div class="meta-bar"><span><strong>{len(sbids)}</strong> active bids</span><span>Updated: {esc(updated_at)}</span></div>
         </section>
         {render_vendors(vendors)}
-        <section class="section">
+        <section class="section" id="open-bids">
           <h2>Active Solicitations in {esc(st)}</h2>
-          {render_bids_table(sbids)}
+          {render_held_back(state_counts)}
+          {render_bids_table(sbids, f" for {st}")}
         </section>
+        {render_upcoming([b for b in upcoming if b.get("state") == st])}
+        {render_check_deadline([b for b in check_deadline if b.get("state") == st])}
         """
         write_file(
             f"states/{st.lower()}/index.html",
@@ -509,6 +659,9 @@ def main():
     )
     write_file("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     print(f"Built static site in {PUBLIC_DIR} with {len(sitemap_urls)} pages.")
+    print(f"Sections: open={len(bids)} upcoming={len(upcoming)} check_deadline={len(check_deadline)}")
+    print("Listed {} of {} notices: ".format(len(bids), len(all_bids))
+          + ", ".join(f"{k}={v}" for k, v in counts.items()))
 
 
 if __name__ == "__main__":
