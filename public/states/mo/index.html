@@ -118,6 +118,10 @@ td {
 }
 .bid-title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
 .bid-summary { font-size: 13px; color: var(--muted); }
+.section-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+.badge-wait { background: #eef2ff; color: #3730a3; }
+.badge-check { background: #fffbeb; color: #92400e; }
+table.secondary { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .state-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .state-pill {
@@ -158,7 +162,7 @@ footer {
           <span class="badge">State Hub · MO</span>
           <h1 style="margin-top:8px;">Federal Trade &amp; Facilities Bids in MO</h1>
           <p>Active SAM.gov solicitations in MO across HVAC/Plumbing (238220), Electrical (238210), Janitorial (561720), and Facilities Support (561210).</p>
-          <div class="meta-bar"><span><strong>2</strong> active bids</span><span>Updated: 2026-12-18T16:04:58Z</span></div>
+          <div class="meta-bar"><span><strong>3</strong> active bids</span><span>Updated: 2026-12-19T15:23:34Z</span></div>
         </section>
         
         <section class="section" id="get-featured">
@@ -171,8 +175,9 @@ footer {
           </div>
         </section>
         
-        <section class="section">
+        <section class="section" id="open-bids">
           <h2>Active Solicitations in MO</h2>
+          
           
     <table>
       <thead>
@@ -185,6 +190,17 @@ footer {
         </tr>
       </thead>
       <tbody>
+        <tr data-search="usmcfp springfield-26z4at5-2 building cooling tower piping repair justice, department of springfield mo 238220 sba" data-naics="238220" data-state="MO" data-setaside="SBA">
+          <td>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/acb3432e995a460b99e663ca955a79e8/view" target="_blank" rel="noopener noreferrer">USMCFP SPRINGFIELD-26Z4AT5-2 BUILDING COOLING TOWER PIPING REPAIR</a>
+            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from JUSTICE, DEPARTMENT OF in Springfield, MO (SBA).</div>
+          </td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">Springfield, MO</td>
+          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
+          <td class="nowrap">2027-01-14</td>
+        </tr>
+        
         <tr data-search="s--17397 - gateway arch national park - glass canopy interior, department of the st. louis mo 561720 sba" data-naics="561720" data-state="MO" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2f081c3c61d24858a61fb5e465ff889e/view" target="_blank" rel="noopener noreferrer">S--17397 - Gateway Arch National Park - Glass Canopy</a>
@@ -210,6 +226,8 @@ footer {
     </table>
     
         </section>
+        
+        
         
 </main>
 <footer>

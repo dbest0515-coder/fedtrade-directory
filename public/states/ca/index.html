@@ -118,6 +118,10 @@ td {
 }
 .bid-title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
 .bid-summary { font-size: 13px; color: var(--muted); }
+.section-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+.badge-wait { background: #eef2ff; color: #3730a3; }
+.badge-check { background: #fffbeb; color: #92400e; }
+table.secondary { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .state-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .state-pill {
@@ -158,7 +162,7 @@ footer {
           <span class="badge">State Hub · CA</span>
           <h1 style="margin-top:8px;">Federal Trade &amp; Facilities Bids in CA</h1>
           <p>Active SAM.gov solicitations in CA across HVAC/Plumbing (238220), Electrical (238210), Janitorial (561720), and Facilities Support (561210).</p>
-          <div class="meta-bar"><span><strong>11</strong> active bids</span><span>Updated: 2026-12-18T16:04:58Z</span></div>
+          <div class="meta-bar"><span><strong>9</strong> active bids</span><span>Updated: 2026-12-19T15:23:34Z</span></div>
         </section>
         
         <section class="section" id="get-featured">
@@ -171,8 +175,9 @@ footer {
           </div>
         </section>
         
-        <section class="section">
+        <section class="section" id="open-bids">
           <h2>Active Solicitations in CA</h2>
+          <p class="held-back" style="font-size:13px;color:var(--muted);margin:0 0 10px;">Not in the open-bid list: 1 presolicitations (not yet accepting bids).</p>
           
     <table>
       <thead>
@@ -185,39 +190,6 @@ footer {
         </tr>
       </thead>
       <tbody>
-        <tr data-search="brine maintenance svc - base + 4 oy [605] | pop: 01/01/2027 - 12/31/2031 veterans affairs, department of loma linda ca 238220 sdvosbc" data-naics="238220" data-state="CA" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/465e22d9354e41279db1c85ea40a1e39/view" target="_blank" rel="noopener noreferrer">BRINE MAINTENANCE SVC - Base + 4 OY [605] | POP: 01/01/2027 - 12/31/2031</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Loma Linda, CA (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Loma Linda, CA</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="cgc stratton galley gaylord, ventilation and overall cleaning for galley and scullery homeland security, department of alameda ca 561720 sba" data-naics="561720" data-state="CA" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/938dfce70ec54105bd686bd3da7ef747/view" target="_blank" rel="noopener noreferrer">CGC STRATTON GALLEY GAYLORD, VENTILATION AND OVERALL CLEANING FOR GALLEY AND SCULLERY</a>
-            <div class="bid-summary">Janitorial Services solicitation from HOMELAND SECURITY, DEPARTMENT OF in Alameda, CA (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Alameda, CA</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="pm &amp; cert backflow prevention devices veterans affairs, department of  ca 238220 sdvosbc" data-naics="238220" data-state="CA" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0b32ef4f65454165ae5d6b0a40e8eb45/view" target="_blank" rel="noopener noreferrer">PM &amp; CERT BACKFLOW PREVENTION DEVICES</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in CA (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">CA</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2026-12-21</td>
-        </tr>
-        
         <tr data-search="pm &amp; cert backflow prevention devices veterans affairs, department of san diego ca 238220 sdvosbc" data-naics="238220" data-state="CA" data-setaside="SDVOSBC">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0851729a89b04a60a9bcef25ae914f67/view" target="_blank" rel="noopener noreferrer">PM &amp; CERT BACKFLOW PREVENTION DEVICES</a>
@@ -284,6 +256,17 @@ footer {
           <td class="nowrap">2027-01-05</td>
         </tr>
         
+        <tr data-search="n62473-24-r-3210 amendment dept of defense coronado ca 561210 " data-naics="561210" data-state="CA" data-setaside="OPEN">
+          <td>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f8bfbf4646a642f8bf19bf9294846bee/view" target="_blank" rel="noopener noreferrer">N62473-24-R-3210 Amendment</a>
+            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in Coronado, CA (Open competition).</div>
+          </td>
+          <td class="nowrap"><a href="/trades/561210">561210</a></td>
+          <td class="nowrap">Coronado, CA</td>
+          <td class="hide-sm nowrap">Open</td>
+          <td class="nowrap">2027-01-06</td>
+        </tr>
+        
         <tr data-search="preventative maintenance, inspection, &amp; repair services for gov-owned fume hoods/equipment veterans affairs, department of long beach ca 238220 sdvosbs" data-naics="238220" data-state="CA" data-setaside="SDVOSBS">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f751827c64544dbaa21a25ff7f9c0e9a/view" target="_blank" rel="noopener noreferrer">Preventative Maintenance, Inspection, &amp; Repair Services For Gov-Owned Fume Hoods/Equipment</a>
@@ -309,6 +292,23 @@ footer {
     </table>
     
         </section>
+        
+    <section class="section" id="upcoming">
+      <h2>Upcoming: Not Accepting Bids Yet (1)</h2>
+      <p class="section-note">Presolicitations announce work an agency plans to put out for bid. They are not accepting bids yet and are not counted as open bids. Follow them on SAM.gov for the solicitation.</p>
+      <table class="secondary">
+        <thead><tr><th>Presolicitation</th><th>NAICS</th><th>Location</th><th>Response date on SAM.gov</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/0b32ef4f65454165ae5d6b0a40e8eb45/view" target="_blank" rel="noopener noreferrer">PM &amp; CERT BACKFLOW PREVENTION DEVICES</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/0b32ef4f65454165ae5d6b0a40e8eb45/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">CA</td>
+          <td class="nowrap">2026-12-21</td>
+        </tr></tbody>
+      </table>
+    </section>
+    
+        
         
 </main>
 <footer>

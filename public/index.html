@@ -118,6 +118,10 @@ td {
 }
 .bid-title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
 .bid-summary { font-size: 13px; color: var(--muted); }
+.section-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+.badge-wait { background: #eef2ff; color: #3730a3; }
+.badge-check { background: #fffbeb; color: #92400e; }
+table.secondary { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .state-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .state-pill {
@@ -158,8 +162,9 @@ footer {
       <h1>Live Federal Building Trades &amp; Facilities Solicitations</h1>
       <p>Daily-synced SAM.gov opportunities for commercial HVAC, plumbing, electrical, janitorial, and facilities maintenance contractors—filtered by NAICS, location, and small-business set-aside.</p>
       <div class="meta-bar">
-        <span><strong>152</strong> active solicitations</span>
-        <span>Updated: 2026-12-18T16:04:58Z</span>
+        <span><strong>62</strong> active solicitations</span>
+        <span>15 upcoming · 0 to check on SAM.gov (listed separately, not counted as open)</span>
+        <span>Updated: 2026-12-19T15:23:34Z</span>
         <span>Source: Official SAM.gov v2 API</span>
       </div>
       
@@ -169,25 +174,25 @@ footer {
       <h2>Browse by Trade (NAICS)</h2>
       <div class="grid-trades">
         <a class="card" href="/trades/238220">
-          <span class="badge">NAICS 238220 · 59 active</span>
+          <span class="badge">NAICS 238220 · 28 active</span>
           <h3 style="margin-top:8px;">Plumbing, Heating &amp; HVAC</h3>
           <p>Active federal plumbing, boiler, chiller, and commercial HVAC solicitations from SAM.gov.</p>
         </a>
         
         <a class="card" href="/trades/238210">
-          <span class="badge">NAICS 238210 · 37 active</span>
+          <span class="badge">NAICS 238210 · 14 active</span>
           <h3 style="margin-top:8px;">Electrical &amp; Wiring</h3>
           <p>Active federal electrical, switchgear, lighting, and backup generator solicitations from SAM.gov.</p>
         </a>
         
         <a class="card" href="/trades/561720">
-          <span class="badge">NAICS 561720 · 30 active</span>
+          <span class="badge">NAICS 561720 · 9 active</span>
           <h3 style="margin-top:8px;">Janitorial Services</h3>
           <p>Active federal custodial, VA hospital cleaning, and commercial janitorial bids from SAM.gov.</p>
         </a>
         
         <a class="card" href="/trades/561210">
-          <span class="badge">NAICS 561210 · 26 active</span>
+          <span class="badge">NAICS 561210 · 11 active</span>
           <h3 style="margin-top:8px;">Facilities Support Services</h3>
           <p>Active federal base operations, building maintenance, and integrated facilities support bids.</p>
         </a>
@@ -206,15 +211,16 @@ footer {
         </section>
         
 
-    <section class="section">
+    <section class="section" id="open-bids">
       <h2>Filter Active Solicitations</h2>
       <div class="controls">
         <input id="q" type="search" placeholder="Search keyword, city, or agency (e.g. VA Hospital, HVAC)...">
         <select id="f-trade"><option value="">All Trades</option><option value="238220">238220 — Plumbing, Heating &amp; HVAC</option><option value="238210">238210 — Electrical &amp; Wiring</option><option value="561720">561720 — Janitorial Services</option><option value="561210">561210 — Facilities Support Services</option></select>
-        <select id="f-state" aria-label="Location"><option value="">All Locations</option><optgroup label="U.S. states and D.C."><option value="AK">AK</option><option value="AR">AR</option><option value="AZ">AZ</option><option value="CA">CA</option><option value="CO">CO</option><option value="DC">DC</option><option value="FL">FL</option><option value="IA">IA</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="KS">KS</option><option value="KY">KY</option><option value="MD">MD</option><option value="ME">ME</option><option value="MO">MO</option><option value="NC">NC</option><option value="NE">NE</option><option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NY">NY</option><option value="OR">OR</option><option value="RI">RI</option><option value="SC">SC</option><option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="VA">VA</option><option value="VT">VT</option><option value="WA">WA</option><option value="WI">WI</option><option value="WV">WV</option><option value="WY">WY</option></optgroup><optgroup label="Other locations"><option value="BR-DF">BR-DF</option><option value="CO-BOL">CO-BOL</option><option value="DE-BY">DE-BY</option><option value="ET-AA">ET-AA</option><option value="GR-I">GR-I</option><option value="HN-FM">HN-FM</option><option value="IT-PN">IT-PN</option><option value="KR-48">KR-48</option><option value="MV-MLE">MV-MLE</option><option value="PA-8">PA-8</option><option value="PT-11">PT-11</option><option value="SG-01">SG-01</option></optgroup></select>
-        <select id="f-sa"><option value="">All Set-Asides</option><option value="OPEN">Open / Unrestricted</option><option value="8A">8A</option><option value="ISBEE">ISBEE</option><option value="NONE">NONE</option><option value="SBA">SBA</option><option value="SDVOSBC">SDVOSBC</option><option value="SDVOSBS">SDVOSBS</option></select>
+        <select id="f-state" aria-label="Location"><option value="">All Locations</option><optgroup label="U.S. states and D.C."><option value="AK">AK</option><option value="AR">AR</option><option value="AZ">AZ</option><option value="CA">CA</option><option value="CO">CO</option><option value="DC">DC</option><option value="FL">FL</option><option value="IA">IA</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="KS">KS</option><option value="KY">KY</option><option value="MD">MD</option><option value="MO">MO</option><option value="NC">NC</option><option value="NE">NE</option><option value="NH">NH</option><option value="NM">NM</option><option value="NV">NV</option><option value="NY">NY</option><option value="RI">RI</option><option value="SC">SC</option><option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="VA">VA</option><option value="VT">VT</option><option value="WA">WA</option><option value="WI">WI</option><option value="WV">WV</option></optgroup></select>
+        <select id="f-sa"><option value="">All Set-Asides</option><option value="OPEN">Open / Unrestricted</option><option value="8A">8A</option><option value="NONE">NONE</option><option value="SBA">SBA</option><option value="SDVOSBC">SDVOSBC</option><option value="SDVOSBS">SDVOSBS</option></select>
       </div>
-      <p id="visible-count" style="font-size:13px;color:var(--muted);margin:0 0 10px;">152 active solicitations shown</p>
+      <p id="visible-count" style="font-size:13px;color:var(--muted);margin:0 0 10px;">62 active solicitations shown</p>
+      <p class="held-back" style="font-size:13px;color:var(--muted);margin:0 0 10px;">Not in the open-bid list: 9 performed outside the U.S.; 28 presolicitations (not yet accepting bids); 52 missing or ambiguous type, deadline or location (check SAM.gov).</p>
       
     <table>
       <thead>
@@ -227,149 +233,6 @@ footer {
         </tr>
       </thead>
       <tbody>
-        <tr data-search="ebo hvac system maintenance state, department of cartagena co-bol 238220 none" data-naics="238220" data-state="CO-BOL" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2bbb041b55f84e908e7a82abf1203b58/view" target="_blank" rel="noopener noreferrer">EBO HVAC system maintenance</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from STATE, DEPARTMENT OF in Cartagena, CO-BOL (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Cartagena, CO-BOL</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="brine maintenance svc - base + 4 oy [605] | pop: 01/01/2027 - 12/31/2031 veterans affairs, department of loma linda ca 238220 sdvosbc" data-naics="238220" data-state="CA" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/465e22d9354e41279db1c85ea40a1e39/view" target="_blank" rel="noopener noreferrer">BRINE MAINTENANCE SVC - Base + 4 OY [605] | POP: 01/01/2027 - 12/31/2031</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Loma Linda, CA (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Loma Linda, CA</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="de-bombay hook nwr-hvac system replaceme interior, department of the   238220 sba" data-naics="238220" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/9d1c713b0724433e85bb63eb5eb698d4/view" target="_blank" rel="noopener noreferrer">DE-BOMBAY HOOK NWR-HVAC SYSTEM REPLACEME</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="electrical upgrades to the gcafb/tanker base/fire cache agriculture, department of hurley nm 238210 sba" data-naics="238210" data-state="NM" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/bffe67c6f53e42aa9820b086bab1f681/view" target="_blank" rel="noopener noreferrer">Electrical Upgrades to the GCAFB/Tanker Base/Fire Cache</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from AGRICULTURE, DEPARTMENT OF in Hurley, NM (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Hurley, NM</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="sol. amendment_(wp matoc) replace threshold lights, kunsan ab dept of defense   238210 " data-naics="238210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/63de0418a532454da10060396315b547/view" target="_blank" rel="noopener noreferrer">SOL. AMENDMENT_(WP MATOC) Replace Threshold Lights, Kunsan AB</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="cgc stratton galley gaylord, ventilation and overall cleaning for galley and scullery homeland security, department of alameda ca 561720 sba" data-naics="561720" data-state="CA" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/938dfce70ec54105bd686bd3da7ef747/view" target="_blank" rel="noopener noreferrer">CGC STRATTON GALLEY GAYLORD, VENTILATION AND OVERALL CLEANING FOR GALLEY AND SCULLERY</a>
-            <div class="bid-summary">Janitorial Services solicitation from HOMELAND SECURITY, DEPARTMENT OF in Alameda, CA (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Alameda, CA</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="ebo power equipment backup system maintenance state, department of cartagena co-bol 238210 none" data-naics="238210" data-state="CO-BOL" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/b25ebe49108d4766be14a4d45c1008a6/view" target="_blank" rel="noopener noreferrer">EBO Power Equipment Backup system Maintenance</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from STATE, DEPARTMENT OF in Cartagena, CO-BOL (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Cartagena, CO-BOL</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="(updated_december 14, 2026)  eqpmbf-27-0019, fish and wildlife conference rm door removal.  anchorage ak general services administration anchorage ak 561210 sba" data-naics="561210" data-state="AK" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/3b552819cb984630bc5f01a9a60f127d/view" target="_blank" rel="noopener noreferrer">(Updated_December 14, 2026)  EQPMBF-27-0019, Fish and Wildlife Conference Rm Door Removal.  Anchorage AK</a>
-            <div class="bid-summary">Facilities Support Services solicitation from GENERAL SERVICES ADMINISTRATION in Anchorage, AK (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">Anchorage, AK</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="j065--fy27- medical dental house air and med vacuum service (base  + 4) veterans affairs, department of east orange nj 561210 " data-naics="561210" data-state="NJ" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/1683c491a018459aa544e0063430a37d/view" target="_blank" rel="noopener noreferrer">J065--FY27- Medical Dental House Air and Med Vacuum Service (Base  + 4)</a>
-            <div class="bid-summary">Facilities Support Services solicitation from VETERANS AFFAIRS, DEPARTMENT OF in East Orange, NJ (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">East Orange, NJ</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="bridger-teton hvac preventative maintenance service - jackson ranger district agriculture, department of 34000 wy 238220 sba" data-naics="238220" data-state="WY" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/359a38c1064e479db80c2a7559cb47b3/view" target="_blank" rel="noopener noreferrer">Bridger-Teton HVAC Preventative Maintenance Service - Jackson Ranger District</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from AGRICULTURE, DEPARTMENT OF in 34000, WY (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">34000, WY</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="eur/athens -  ac unit inspection, maintenance, repair, installation, and removal at attica residences. state, department of athens gr-i 238220 " data-naics="238220" data-state="GR-I" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/5d2569fdbb594231a2dbd301d2309078/view" target="_blank" rel="noopener noreferrer">EUR/ATHENS -  AC Unit inspection, maintenance, repair, installation, and removal at Attica Residences.</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from STATE, DEPARTMENT OF in Athens, GR-I (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Athens, GR-I</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="janitorial services for ctg state, department of cartagena co-bol 561720 none" data-naics="561720" data-state="CO-BOL" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/d312858857b84349a647e6c9c67d28c7/view" target="_blank" rel="noopener noreferrer">Janitorial Services for CTG</a>
-            <div class="bid-summary">Janitorial Services solicitation from STATE, DEPARTMENT OF in Cartagena, CO-BOL (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Cartagena, CO-BOL</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
-        <tr data-search="eur/athens - cleaning services for various residential properties in attica. state, department of athens gr-i 561720 " data-naics="561720" data-state="GR-I" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/77c098ae38c0499ca42de3e334b103db/view" target="_blank" rel="noopener noreferrer">EUR/ATHENS - Cleaning services for various residential properties in Attica.</a>
-            <div class="bid-summary">Janitorial Services solicitation from STATE, DEPARTMENT OF in Athens, GR-I (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Athens, GR-I</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
         <tr data-search="preventative maintenance and repair justice, department of 4000 va 561210 sdvosbc" data-naics="561210" data-state="VA" data-setaside="SDVOSBC">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/28ce1188484c49ecaf253309c002dbf9/view" target="_blank" rel="noopener noreferrer">Preventative Maintenance and Repair</a>
@@ -403,17 +266,6 @@ footer {
           <td class="nowrap">2026-12-21</td>
         </tr>
         
-        <tr data-search="pm &amp; cert backflow prevention devices veterans affairs, department of  ca 238220 sdvosbc" data-naics="238220" data-state="CA" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0b32ef4f65454165ae5d6b0a40e8eb45/view" target="_blank" rel="noopener noreferrer">PM &amp; CERT BACKFLOW PREVENTION DEVICES</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in CA (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">CA</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2026-12-21</td>
-        </tr>
-        
         <tr data-search="janitorial services for tsa at pensacola international airport (pns) homeland security, department of pensacola fl 561720 sba" data-naics="561720" data-state="FL" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ed1cef140ae94ce8b589acf4d9a704a2/view" target="_blank" rel="noopener noreferrer">Janitorial Services for TSA at Pensacola International Airport (PNS)</a>
@@ -422,17 +274,6 @@ footer {
           <td class="nowrap"><a href="/trades/561720">561720</a></td>
           <td class="nowrap">Pensacola, FL</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-21</td>
-        </tr>
-        
-        <tr data-search="multi-function support services (mfss) at naval hospital beaufort, marine corps recruit depot parris island, and marine corps air station beaufort, sc dept of defense 3772 sc 561210 8a" data-naics="561210" data-state="SC" data-setaside="8A">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f9c10a9aa2c8409a892bac25139d619b/view" target="_blank" rel="noopener noreferrer">Multi-Function Support Services (MFSS) at Naval Hospital Beaufort, Marine Corps Recruit Depot Parris Island, and Marine Corps Air Station Beaufort, SC</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in 3772, SC (8A).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">3772, SC</td>
-          <td class="hide-sm nowrap"><span class="badge">8A</span></td>
           <td class="nowrap">2026-12-21</td>
         </tr>
         
@@ -458,28 +299,6 @@ footer {
           <td class="nowrap">2026-12-21</td>
         </tr>
         
-        <tr data-search="replace hvac system for building 615 at cfa chinhae dept of defense changwon kr-48 238220 none" data-naics="238220" data-state="KR-48" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/b4084c02793c4f2fb496fa829d446a0d/view" target="_blank" rel="noopener noreferrer">Replace HVAC system for Building 615 at CFA Chinhae</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in Changwon, KR-48 (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Changwon, KR-48</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-21</td>
-        </tr>
-        
-        <tr data-search="base operations support contract (bosc) for naval air weapons station (naws) china lake, california and other locations as approved dept of defense   561210 sba" data-naics="561210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/c8012391050640da92d74801252890ec/view" target="_blank" rel="noopener noreferrer">Base Operations Support Contract (BOSC) for Naval Air Weapons Station (NAWS) China Lake, California and Other Locations as Approved</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-21</td>
-        </tr>
-        
         <tr data-search="j061--request for quotes - triennial electrical inspection and  preventative maintenance service -  louis a johnson va medical center  36c24527q0059 veterans affairs, department of clarksburg wv 238210 sdvosbc" data-naics="238210" data-state="WV" data-setaside="SDVOSBC">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/65ba6f8cdf33402894298d6ffed74831/view" target="_blank" rel="noopener noreferrer">J061--REQUEST FOR QUOTES - Triennial Electrical Inspection and  Preventative Maintenance Service -  Louis A Johnson VA Medical Center  36C24527Q0059</a>
@@ -488,50 +307,6 @@ footer {
           <td class="nowrap"><a href="/trades/238210">238210</a></td>
           <td class="nowrap">Clarksburg, WV</td>
           <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2026-12-22</td>
-        </tr>
-        
-        <tr data-search="replacement of hvac units for b606, cfac dept of defense changwon kr-48 238220 none" data-naics="238220" data-state="KR-48" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0108d2b54266485a8e339159d389e685/view" target="_blank" rel="noopener noreferrer">REPLACEMENT OF HVAC UNITS FOR B606, CFAC</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in Changwon, KR-48 (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Changwon, KR-48</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-22</td>
-        </tr>
-        
-        <tr data-search="c--theodore roosevelt hvac replacement interior, department of the   238220 isbee" data-naics="238220" data-state="" data-setaside="ISBEE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/825e58667afe42e1a5858cd5ccf7599f/view" target="_blank" rel="noopener noreferrer">C--Theodore Roosevelt HVAC Replacement</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">ISBEE</span></td>
-          <td class="nowrap">2026-12-22</td>
-        </tr>
-        
-        <tr data-search="philpott salthouse electrical upgrade dept of defense   238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/bfd63da615ee45859792658828938736/view" target="_blank" rel="noopener noreferrer">Philpott Salthouse Electrical Upgrade</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-22</td>
-        </tr>
-        
-        <tr data-search="j--plumbing systems assessment, bia interior, department of the   238220 isbee" data-naics="238220" data-state="" data-setaside="ISBEE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/9d6593971833428c816f726db6462672/view" target="_blank" rel="noopener noreferrer">J--Plumbing Systems Assessment, BIA</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">ISBEE</span></td>
           <td class="nowrap">2026-12-22</td>
         </tr>
         
@@ -568,94 +343,6 @@ footer {
           <td class="nowrap">2026-12-22</td>
         </tr>
         
-        <tr data-search="z--sacn replace fire alarms and intrusions systems interior, department of the   238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/c3d74884264c431b956e10b782b1c726/view" target="_blank" rel="noopener noreferrer">Z--SACN Replace Fire Alarms and Intrusions Systems</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-22</td>
-        </tr>
-        
-        <tr data-search="h--fobu-install fire suppression system interior, department of the   238220 " data-naics="238220" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/b7b5541b35374aa98d5385ae21c440c4/view" target="_blank" rel="noopener noreferrer">H--FOBU-INSTALL FIRE SUPPRESSION SYSTEM</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-23</td>
-        </tr>
-        
-        <tr data-search="j059--albany transformer testing &amp; service veterans affairs, department of   238210 " data-naics="238210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/a311922c58d747ddb1156fbedfeced6b/view" target="_blank" rel="noopener noreferrer">J059--Albany Transformer Testing &amp; Service</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-23</td>
-        </tr>
-        
-        <tr data-search="j059--albany transformer testing &amp; service veterans affairs, department of albany  238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/256ce21c38774104aa8f71d3343ac913/view" target="_blank" rel="noopener noreferrer">J059--Albany Transformer Testing &amp; Service</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Albany (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Albany</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-23</td>
-        </tr>
-        
-        <tr data-search="bsb|housing|bpa for make ready cleaning services state, department of brasilia br-df 561720 none" data-naics="561720" data-state="BR-DF" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2514f79758bd46e79e361b12b61e2bbb/view" target="_blank" rel="noopener noreferrer">BSB|HOUSING|BPA FOR MAKE READY CLEANING SERVICES</a>
-            <div class="bid-summary">Janitorial Services solicitation from STATE, DEPARTMENT OF in Brasilia, BR-DF (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Brasilia, BR-DF</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-27</td>
-        </tr>
-        
-        <tr data-search="custodial services for ia058 (ms: 30, 47) dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/09dad6132ada4dbaad883928bf1d9b62/view" target="_blank" rel="noopener noreferrer">Custodial Services for IA058 (MS: 30, 47)</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-28</td>
-        </tr>
-        
-        <tr data-search="supply, installation, testing, and commissioning of audiovisual systems for the multi-purpose room and executive conference room at the u.s. embassy in malé, maldives state, department of male&#x27; mv-mle 238210 none" data-naics="238210" data-state="MV-MLE" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/64173e78586f42d9a4c4239ffce75b27/view" target="_blank" rel="noopener noreferrer">Supply, Installation, Testing, and Commissioning of Audiovisual Systems for the Multi-Purpose Room and Executive Conference Room at the U.S. Embassy in Malé, Maldives</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from STATE, DEPARTMENT OF in Male&#x27;, MV-MLE (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Male&#x27;, MV-MLE</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-28</td>
-        </tr>
-        
-        <tr data-search="equipment maintenance and repair (emr) dept of defense  de-by 238220 none" data-naics="238220" data-state="DE-BY" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0a4c02b24876477d9b13f7417343a12e/view" target="_blank" rel="noopener noreferrer">Equipment Maintenance and Repair (EMR)</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in DE-BY (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">DE-BY</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2026-12-28</td>
-        </tr>
-        
         <tr data-search="m--rtp facilities operations and maintenance environmental protection agency research triangle park nc 561210 " data-naics="561210" data-state="NC" data-setaside="OPEN">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/95940f6029984d24b2d6be0eaa4fefe2/view" target="_blank" rel="noopener noreferrer">M--RTP Facilities Operations and Maintenance</a>
@@ -667,24 +354,13 @@ footer {
           <td class="nowrap">2026-12-28</td>
         </tr>
         
-        <tr data-search="j045--wv mep maintenance and repair bpa rfq  west virginia vamcs only (3 vamcs)  will be set aside as tiered evaluation including  sdvosb, vosb and sb iaw vaar 819.7010 veterans affairs, department of numerous locations wv 561210 sdvosbc" data-naics="561210" data-state="WV" data-setaside="SDVOSBC">
+        <tr data-search="hvac chiller variable frequency drive (vfd) repair dept of defense 0 nv 238220 sba" data-naics="238220" data-state="NV" data-setaside="SBA">
           <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/5db50be4d55d4f42b578f6fee539ca6f/view" target="_blank" rel="noopener noreferrer">J045--WV MEP Maintenance and Repair BPA RFQ  West Virginia VAMCs Only (3 VAMCs)  Will be set aside as Tiered Evaluation including  SDVOSB, VOSB and SB IAW VAAR 819.7010</a>
-            <div class="bid-summary">Facilities Support Services solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Numerous Locations, WV (SDVOSBC).</div>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/46885d2e784e45ed95cb62a30fb14671/view" target="_blank" rel="noopener noreferrer">HVAC CHILLER VARIABLE FREQUENCY DRIVE (VFD) REPAIR</a>
+            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in 0, NV (SBA).</div>
           </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">Numerous Locations, WV</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2026-12-28</td>
-        </tr>
-        
-        <tr data-search="recreation area janitorial services, townshend lake, townshend, vt dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/cd23ec57f77e42bba298ac508417e1ab/view" target="_blank" rel="noopener noreferrer">Recreation Area Janitorial Services, Townshend Lake, Townshend, VT</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">0, NV</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2026-12-28</td>
         </tr>
@@ -700,28 +376,6 @@ footer {
           <td class="nowrap">2026-12-29</td>
         </tr>
         
-        <tr data-search="janitorial services, recruiting centers, 5 locations in northern ma dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/08258bd0f17741be8fb8d27a1597c907/view" target="_blank" rel="noopener noreferrer">Janitorial Services, Recruiting Centers, 5 Locations in Northern MA</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-29</td>
-        </tr>
-        
-        <tr data-search="air conditioner equipment state, department of panama pa-8 238220 " data-naics="238220" data-state="PA-8" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/148530b9858b4dd8be345b52bf518672/view" target="_blank" rel="noopener noreferrer">Air Conditioner Equipment</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from STATE, DEPARTMENT OF in Panama, PA-8 (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Panama, PA-8</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-29</td>
-        </tr>
-        
         <tr data-search="6140--emergency generator nickel-cadmium  (ni-cd) battery assemblies veterans affairs, department of  nc 238210 none" data-naics="238210" data-state="NC" data-setaside="NONE">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/907bb42415aa4b69a668f5f70f1770c3/view" target="_blank" rel="noopener noreferrer">6140--Emergency Generator Nickel-Cadmium  (Ni-Cd) battery assemblies</a>
@@ -731,72 +385,6 @@ footer {
           <td class="nowrap">NC</td>
           <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
           <td class="nowrap">2026-12-29</td>
-        </tr>
-        
-        <tr data-search="the purpose of this solicitation is to provide jan interior, department of the   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/610022cfbd33422c8541336240ab5d77/view" target="_blank" rel="noopener noreferrer">The purpose of this solicitation is to provide jan</a>
-            <div class="bid-summary">Janitorial Services solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-30</td>
-        </tr>
-        
-        <tr data-search="j041--chilled water and steam coil replacements veterans affairs, department of   238220 sdvosbc" data-naics="238220" data-state="" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f6829800b96d4b79925863d555968215/view" target="_blank" rel="noopener noreferrer">J041--Chilled Water and Steam Coil Replacements</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2026-12-30</td>
-        </tr>
-        
-        <tr data-search="design-build hvac ddc upgrade, iron river nfh, wi interior, department of the   238220 sba" data-naics="238220" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2304b7dbf97840eebc93901919cfa942/view" target="_blank" rel="noopener noreferrer">Design-Build HVAC DDC Upgrade, Iron River NFH, WI</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-30</td>
-        </tr>
-        
-        <tr data-search="z2da--bldg. 100 roof top ahu-8 repair veterans affairs, department of   238220 " data-naics="238220" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ae7817627047477d8210dab7bb25c140/view" target="_blank" rel="noopener noreferrer">Z2DA--Bldg. 100 Roof Top AHU-8 Repair</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-30</td>
-        </tr>
-        
-        <tr data-search="j059--fy27 electrical test and calibrations veterans affairs, department of   238210 " data-naics="238210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/7303bebcb1c64f5896b79604168d3300/view" target="_blank" rel="noopener noreferrer">J059--FY27 Electrical Test and Calibrations</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-30</td>
-        </tr>
-        
-        <tr data-search="j059--fy27 electrical test and calibrations veterans affairs, department of syracuse  238210 " data-naics="238210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2a9e2b2d3e9d43c380757be071b057b2/view" target="_blank" rel="noopener noreferrer">J059--FY27 Electrical Test and Calibrations</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Syracuse (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Syracuse</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-30</td>
         </tr>
         
         <tr data-search="replace emergency generator coast guard msst miami, homestead homeland security, department of homestead fl 238210 sba" data-naics="238210" data-state="FL" data-setaside="SBA">
@@ -832,48 +420,15 @@ footer {
           <td class="nowrap">2026-12-31</td>
         </tr>
         
-        <tr data-search="6730--fy27 remove/install two (2)  commercial-grade laser/led projectors veterans affairs, department of orlando fl 238210 sba" data-naics="238210" data-state="FL" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/25b5448f9a4f484fb18e67fa38b6546d/view" target="_blank" rel="noopener noreferrer">6730--FY27 Remove/Install Two (2)  Commercial-Grade Laser/LED Projectors</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Orlando, FL (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Orlando, FL</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-31</td>
-        </tr>
-        
         <tr data-search="s201--jwc janitorial service veterans affairs, department of mishawaka in 561720 sdvosbc" data-naics="561720" data-state="IN" data-setaside="SDVOSBC">
           <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/73cdb613cf474c0a995c96ed98c34828/view" target="_blank" rel="noopener noreferrer">S201--JWC Janitorial Service</a>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/d2be1ac378d64cc8b2d3830d04e155c3/view" target="_blank" rel="noopener noreferrer">S201--JWC Janitorial Service</a>
             <div class="bid-summary">Janitorial Services solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Mishawaka, IN (SDVOSBC).</div>
           </td>
           <td class="nowrap"><a href="/trades/561720">561720</a></td>
           <td class="nowrap">Mishawaka, IN</td>
           <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
           <td class="nowrap">2026-12-31</td>
-        </tr>
-        
-        <tr data-search="6730--fy27 remove/install two (2)  commercial-grade laser/led projectors veterans affairs, department of   238210 " data-naics="238210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/b11907ac49bc423d864005e98aa9c02e/view" target="_blank" rel="noopener noreferrer">6730--FY27 Remove/Install Two (2)  Commercial-Grade Laser/LED Projectors</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2026-12-31</td>
-        </tr>
-        
-        <tr data-search="nhtic heating cooling pumps 2026/2027 interior, department of the   238220 sba" data-naics="238220" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/5b7d1dbe3eb641f3b7a2a1e3ed55ca26/view" target="_blank" rel="noopener noreferrer">NHTIC HEATING COOLING PUMPS 2026/2027</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-04</td>
         </tr>
         
         <tr data-search="eagle ft. carson co w519tc-27-r-a014 dept of defense  co 561210 8a" data-naics="561210" data-state="CO" data-setaside="8A">
@@ -884,17 +439,6 @@ footer {
           <td class="nowrap"><a href="/trades/561210">561210</a></td>
           <td class="nowrap">CO</td>
           <td class="hide-sm nowrap"><span class="badge">8A</span></td>
-          <td class="nowrap">2027-01-04</td>
-        </tr>
-        
-        <tr data-search="custodial services for mo015 dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/1340351880a843a9bde7f1fba3ef3898/view" target="_blank" rel="noopener noreferrer">Custodial Services for MO015</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2027-01-04</td>
         </tr>
         
@@ -909,17 +453,6 @@ footer {
           <td class="nowrap">2027-01-04</td>
         </tr>
         
-        <tr data-search="building automation system preventative maintenance service state, department of addis ababa et-aa 238210 none" data-naics="238210" data-state="ET-AA" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/705cbe090d704be4b16e1bccba839953/view" target="_blank" rel="noopener noreferrer">Building Automation System Preventative Maintenance Service</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from STATE, DEPARTMENT OF in Addis Ababa, ET-AA (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Addis Ababa, ET-AA</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2027-01-04</td>
-        </tr>
-        
         <tr data-search="manchester janitorial services agriculture, department of  vt 561720 sba" data-naics="561720" data-state="VT" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f919a4e786f2491297fb583c25b00f7d/view" target="_blank" rel="noopener noreferrer">Manchester Janitorial Services</a>
@@ -927,17 +460,6 @@ footer {
           </td>
           <td class="nowrap"><a href="/trades/561720">561720</a></td>
           <td class="nowrap">VT</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-04</td>
-        </tr>
-        
-        <tr data-search="h245--fy27 - va wny backflow testing (b 4opt) veterans affairs, department of buffalo ny 238220 sba" data-naics="238220" data-state="NY" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/9ddf47fa6b3b4a2b9317c23213db0ce7/view" target="_blank" rel="noopener noreferrer">H245--FY27 - VA WNY Backflow Testing (B 4OPT)</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Buffalo, NY (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Buffalo, NY</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2027-01-04</td>
         </tr>
@@ -953,50 +475,6 @@ footer {
           <td class="nowrap">2027-01-04</td>
         </tr>
         
-        <tr data-search="h245--fy27 - va wny backflow testing (b 4opt) veterans affairs, department of   238220 " data-naics="238220" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/189e38fcc7e44626859cde990c8c1ae8/view" target="_blank" rel="noopener noreferrer">H245--FY27 - VA WNY Backflow Testing (B 4OPT)</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-04</td>
-        </tr>
-        
-        <tr data-search="diamond lake rs duplex hvac replacements agriculture, department of idleyld park or 238220 sba" data-naics="238220" data-state="OR" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/eed2b2438297498780a96c4e42e61119/view" target="_blank" rel="noopener noreferrer">Diamond Lake RS Duplex HVAC Replacements</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from AGRICULTURE, DEPARTMENT OF in Idleyld Park, OR (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Idleyld Park, OR</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
-        <tr data-search="mescalero agency mini-split installation interior, department of the   238220 " data-naics="238220" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/7127629527f9450a9d75d3296fe4e0e9/view" target="_blank" rel="noopener noreferrer">Mescalero Agency Mini-Split Installation</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
-        <tr data-search="mescalero agency commercial fan installation interior, department of the   238220 " data-naics="238220" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2f55585dd3a048b5b9471964e13f221f/view" target="_blank" rel="noopener noreferrer">Mescalero Agency Commercial Fan Installation</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
         <tr data-search="jewel cave nm (jeca) portal tunnel lighting interior, department of the custer sd 238210 sba" data-naics="238210" data-state="SD" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ccb59f61e02d49188228a9bdcf5466c6/view" target="_blank" rel="noopener noreferrer">Jewel Cave NM (JECA) Portal Tunnel Lighting</a>
@@ -1004,17 +482,6 @@ footer {
           </td>
           <td class="nowrap"><a href="/trades/238210">238210</a></td>
           <td class="nowrap">Custer, SD</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
-        <tr data-search="electric power resiliency building 56 dept of defense   238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/771586b42ce84e6a95f01bdd943a218e/view" target="_blank" rel="noopener noreferrer">Electric Power Resiliency Building 56</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2027-01-05</td>
         </tr>
@@ -1027,28 +494,6 @@ footer {
           <td class="nowrap"><a href="/trades/238220">238220</a></td>
           <td class="nowrap">Newport, RI</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
-        <tr data-search="j045--new | ctx bldg. 94 toilet and sink replacement veterans affairs, department of waco  238220 sdvosbc" data-naics="238220" data-state="" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/4c24c549404e48edbfcf8922c2a94265/view" target="_blank" rel="noopener noreferrer">J045--NEW | CTX Bldg. 94 Toilet and Sink Replacement</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Waco (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Waco</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
-        <tr data-search="y--n. cheyenne busby jdc sewer upgrade interior, department of the   238220 isbee" data-naics="238220" data-state="" data-setaside="ISBEE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/a249ba8e0e5b4234a117e2b850765e08/view" target="_blank" rel="noopener noreferrer">Y--N. Cheyenne Busby JDC Sewer Upgrade</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">ISBEE</span></td>
           <td class="nowrap">2027-01-05</td>
         </tr>
         
@@ -1074,28 +519,6 @@ footer {
           <td class="nowrap">2027-01-05</td>
         </tr>
         
-        <tr data-search="janitorial services usagm germany transmitting stations lampertheim and biblis united states agency for global media, bbg   561720 none" data-naics="561720" data-state="" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f88775ca187744bba49ca08a3ffb6d7e/view" target="_blank" rel="noopener noreferrer">Janitorial Services USAGM Germany Transmitting Stations Lampertheim and Biblis</a>
-            <div class="bid-summary">Janitorial Services solicitation from UNITED STATES AGENCY FOR GLOBAL MEDIA, BBG in US Federal Facility (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
-        <tr data-search="southwestern division (swd) janitorial matoc dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/d6131b0f91954e0a848a038c9cc05b64/view" target="_blank" rel="noopener noreferrer">Southwestern Division (SWD) Janitorial MATOC</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-05</td>
-        </tr>
-        
         <tr data-search="office janitorial services, otter brook lake and surry mountain lake, keene and surry, nh dept of defense keene nh 561720 sba" data-naics="561720" data-state="NH" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/8ce9d15b6b044f86859077e58ce95068/view" target="_blank" rel="noopener noreferrer">Office Janitorial Services, Otter Brook Lake and Surry Mountain Lake, Keene and Surry, NH</a>
@@ -1115,17 +538,6 @@ footer {
           <td class="nowrap"><a href="/trades/238220">238220</a></td>
           <td class="nowrap">Zuni, NM</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-06</td>
-        </tr>
-        
-        <tr data-search="j061--new: generator maintenance and testing | base + options |  519 veterans affairs, department of big spring  238210 sdvosbc" data-naics="238210" data-state="" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/bb3744af1af847fa95c1edd094f95a25/view" target="_blank" rel="noopener noreferrer">J061--NEW: Generator Maintenance and Testing | Base + Options |  519</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Big Spring (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Big Spring</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
           <td class="nowrap">2027-01-06</td>
         </tr>
         
@@ -1162,6 +574,17 @@ footer {
           <td class="nowrap">2027-01-06</td>
         </tr>
         
+        <tr data-search="n62473-24-r-3210 amendment dept of defense coronado ca 561210 " data-naics="561210" data-state="CA" data-setaside="OPEN">
+          <td>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f8bfbf4646a642f8bf19bf9294846bee/view" target="_blank" rel="noopener noreferrer">N62473-24-R-3210 Amendment</a>
+            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in Coronado, CA (Open competition).</div>
+          </td>
+          <td class="nowrap"><a href="/trades/561210">561210</a></td>
+          <td class="nowrap">Coronado, CA</td>
+          <td class="hide-sm nowrap">Open</td>
+          <td class="nowrap">2027-01-06</td>
+        </tr>
+        
         <tr data-search="facility support services (fss) iii - request for proposal (rfp) amend 3 dept of defense 0 tn 561210 sba" data-naics="561210" data-state="TN" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/6267fbe0b4444b03837157c03796f7f7/view" target="_blank" rel="noopener noreferrer">Facility Support Services (FSS) III - Request for Proposal (RFP) Amend 3</a>
@@ -1173,37 +596,15 @@ footer {
           <td class="nowrap">2027-01-06</td>
         </tr>
         
-        <tr data-search="s--estes janitorial service interior, department of the   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0cb1fed511154aad805f1aeda31be655/view" target="_blank" rel="noopener noreferrer">S--Estes Janitorial Service</a>
-            <div class="bid-summary">Janitorial Services solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-07</td>
-        </tr>
-        
         <tr data-search="b10 hvac modernization and boiler install dept of defense 0 ks 238220 sba" data-naics="238220" data-state="KS" data-setaside="SBA">
           <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/eae567abe09d4c52824986326c004413/view" target="_blank" rel="noopener noreferrer">B10 HVAC Modernization and boiler Install</a>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/4f4b2d15e738448ea030509e1fdfacb9/view" target="_blank" rel="noopener noreferrer">B10 HVAC Modernization and boiler Install</a>
             <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in 0, KS (SBA).</div>
           </td>
           <td class="nowrap"><a href="/trades/238220">238220</a></td>
           <td class="nowrap">0, KS</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2027-01-07</td>
-        </tr>
-        
-        <tr data-search="rfi - installation support services interior, department of the   561210 " data-naics="561210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ed6235f037d64747a15350fd2eb346c2/view" target="_blank" rel="noopener noreferrer">RFI - Installation Support Services</a>
-            <div class="bid-summary">Facilities Support Services solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-08</td>
         </tr>
         
         <tr data-search="pn: 636-27-101-con, design-build, install temporary chillers {om} veterans affairs, department of omaha ne 238220 sdvosbc" data-naics="238220" data-state="NE" data-setaside="SDVOSBC">
@@ -1239,39 +640,6 @@ footer {
           <td class="nowrap">2027-01-08</td>
         </tr>
         
-        <tr data-search="john day dam powerhouse hvac upgrades (w9127n27ba007) dept of defense   238220 " data-naics="238220" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/96fa099281bc4e04b767ed0315e70106/view" target="_blank" rel="noopener noreferrer">John Day Dam Powerhouse HVAC Upgrades (W9127N27BA007)</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-11</td>
-        </tr>
-        
-        <tr data-search="texoma custodial services buncombe creek, caney creek, juniper point dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/b78a5d52168747e6b2d5d4de670107b4/view" target="_blank" rel="noopener noreferrer">Texoma Custodial Services Buncombe Creek, Caney Creek, Juniper Point</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-11</td>
-        </tr>
-        
-        <tr data-search="nd001 custodial 2/15/2027-1/31/2032 dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/841662ffb34b44b1b61fb098f7cc1202/view" target="_blank" rel="noopener noreferrer">ND001 CUSTODIAL 2/15/2027-1/31/2032</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-11</td>
-        </tr>
-        
         <tr data-search="icex program / operation ice camp: arctic operations and engineering support dept of defense prudhoe bay ak 561210 8a" data-naics="561210" data-state="AK" data-setaside="8A">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/23927b8052764d7fb7c505156a1dd104/view" target="_blank" rel="noopener noreferrer">ICEX Program / Operation Ice Camp: Arctic Operations and Engineering Support</a>
@@ -1280,17 +648,6 @@ footer {
           <td class="nowrap"><a href="/trades/561210">561210</a></td>
           <td class="nowrap">Prudhoe Bay, AK</td>
           <td class="hide-sm nowrap"><span class="badge">8A</span></td>
-          <td class="nowrap">2027-01-11</td>
-        </tr>
-        
-        <tr data-search="texoma custodial services buncombe creek, caney creek, juniper point dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/b42db8529c244f1887cb1ae6d9a6f382/view" target="_blank" rel="noopener noreferrer">Texoma Custodial Services Buncombe Creek, Caney Creek, Juniper Point</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2027-01-11</td>
         </tr>
         
@@ -1305,26 +662,26 @@ footer {
           <td class="nowrap">2027-01-11</td>
         </tr>
         
+        <tr data-search="peterson sfb faucet replacement dept of defense colorado springs co 238220 8a" data-naics="238220" data-state="CO" data-setaside="8A">
+          <td>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/7d16602a1f0243af9d4072693e33a993/view" target="_blank" rel="noopener noreferrer">Peterson SFB Faucet Replacement</a>
+            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in Colorado Springs, CO (8A).</div>
+          </td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">Colorado Springs, CO</td>
+          <td class="hide-sm nowrap"><span class="badge">8A</span></td>
+          <td class="nowrap">2027-01-11</td>
+        </tr>
+        
         <tr data-search="facility investment services for marine corp air station (mcas) cherry point north carolina and outlying fields bogue, atlantic, bt 11 and bt 9 dept of defense cherry point nc 561210 sba" data-naics="561210" data-state="NC" data-setaside="SBA">
           <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/525c7312eab5436aaf14681730625239/view" target="_blank" rel="noopener noreferrer">Facility Investment Services for Marine Corp Air Station (MCAS) Cherry Point North Carolina and outlying fields Bogue, Atlantic, BT 11 and BT 9</a>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/a9657f129c5f423188b075eae4401ef9/view" target="_blank" rel="noopener noreferrer">Facility Investment Services for Marine Corp Air Station (MCAS) Cherry Point North Carolina and outlying fields Bogue, Atlantic, BT 11 and BT 9</a>
             <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in Cherry Point, NC (SBA).</div>
           </td>
           <td class="nowrap"><a href="/trades/561210">561210</a></td>
           <td class="nowrap">Cherry Point, NC</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2027-01-11</td>
-        </tr>
-        
-        <tr data-search="bldg. 1074 electrical dept of defense   238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/efe2e906d6c340b08bc1b3db2755b738/view" target="_blank" rel="noopener noreferrer">Bldg. 1074 Electrical</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-12</td>
         </tr>
         
         <tr data-search="oconaluftee job corps education hvac replacement agriculture, department of cherokee nc 238220 sba" data-naics="238220" data-state="NC" data-setaside="SBA">
@@ -1338,6 +695,17 @@ footer {
           <td class="nowrap">2027-01-12</td>
         </tr>
         
+        <tr data-search="bldg. 1470 smart t power project dept of defense colorado springs co 238210 sba" data-naics="238210" data-state="CO" data-setaside="SBA">
+          <td>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/6eda0f673dfe4e3cad22d20f94ecc867/view" target="_blank" rel="noopener noreferrer">Bldg. 1470 SMART T Power Project</a>
+            <div class="bid-summary">Electrical &amp; Wiring solicitation from DEPT OF DEFENSE in Colorado Springs, CO (SBA).</div>
+          </td>
+          <td class="nowrap"><a href="/trades/238210">238210</a></td>
+          <td class="nowrap">Colorado Springs, CO</td>
+          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
+          <td class="nowrap">2027-01-13</td>
+        </tr>
+        
         <tr data-search="gavins point admin/visitor center cleaning contract dept of defense yankton sd 561720 sba" data-naics="561720" data-state="SD" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/5fbc70010b5e4f8497be6bc0ec35feec/view" target="_blank" rel="noopener noreferrer">Gavins Point Admin/Visitor Center Cleaning Contract</a>
@@ -1349,26 +717,15 @@ footer {
           <td class="nowrap">2027-01-14</td>
         </tr>
         
-        <tr data-search="cra fiber cable installation project at the bia co interior, department of the   238210 isbee" data-naics="238210" data-state="" data-setaside="ISBEE">
+        <tr data-search="usmcfp springfield-26z4at5-2 building cooling tower piping repair justice, department of springfield mo 238220 sba" data-naics="238220" data-state="MO" data-setaside="SBA">
           <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/d64f6f93b9464397ba065397fcc6136c/view" target="_blank" rel="noopener noreferrer">CRA Fiber Cable Installation Project at the BIA Co</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">ISBEE</span></td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
-        <tr data-search="replace b28 ahu 1, 4, 18, 9a, 9b, or chiller veterans affairs, department of amarillo tx 238220 sdvosbc" data-naics="238220" data-state="TX" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ce1e6a4e9c474b18afa1cebfce4e9b50/view" target="_blank" rel="noopener noreferrer">Replace B28 AHU 1, 4, 18, 9A, 9B, OR Chiller</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Amarillo, TX (SDVOSBC).</div>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/acb3432e995a460b99e663ca955a79e8/view" target="_blank" rel="noopener noreferrer">USMCFP SPRINGFIELD-26Z4AT5-2 BUILDING COOLING TOWER PIPING REPAIR</a>
+            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from JUSTICE, DEPARTMENT OF in Springfield, MO (SBA).</div>
           </td>
           <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Amarillo, TX</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2027-01-15</td>
+          <td class="nowrap">Springfield, MO</td>
+          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
+          <td class="nowrap">2027-01-14</td>
         </tr>
         
         <tr data-search="12445127b0002 az halfmoon ranch house hvac installation agriculture, department of cochise az 238220 sba" data-naics="238220" data-state="AZ" data-setaside="SBA">
@@ -1378,17 +735,6 @@ footer {
           </td>
           <td class="nowrap"><a href="/trades/238220">238220</a></td>
           <td class="nowrap">Cochise, AZ</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
-        <tr data-search="building 105 install electrical circuits dept of defense   238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/6b0e5bae1b0a40678fdf59309eb78dac/view" target="_blank" rel="noopener noreferrer">Building 105 Install Electrical Circuits</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
           <td class="nowrap">2027-01-15</td>
         </tr>
@@ -1404,28 +750,6 @@ footer {
           <td class="nowrap">2027-01-15</td>
         </tr>
         
-        <tr data-search="grca - de-winterize &amp; replace housing boilers interior, department of the   238220 sba" data-naics="238220" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/78175a4abe62446c8794c986609fc506/view" target="_blank" rel="noopener noreferrer">GRCA - De-Winterize &amp; Replace Housing Boilers</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
-        <tr data-search="idiq joc 8(a) small business set-aside under naics 238220 for plumbing, heating, and air-conditioning projects at various government facilities located within the mcagcc 29 palms aor. dept of defense   238220 " data-naics="238220" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2dfde513f0d844adbbab9993cdd42992/view" target="_blank" rel="noopener noreferrer">IDIQ JOC 8(a) SMALL BUSINESS SET-ASIDE UNDER NAICS 238220 FOR PLUMBING, HEATING, AND AIR-CONDITIONING PROJECTS AT VARIOUS GOVERNMENT FACILITIES LOCATED WITHIN THE MCAGCC 29 PALMS AOR.</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
         <tr data-search="s--17397 - gateway arch national park - glass canopy interior, department of the st. louis mo 561720 sba" data-naics="561720" data-state="MO" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2f081c3c61d24858a61fb5e465ff889e/view" target="_blank" rel="noopener noreferrer">S--17397 - Gateway Arch National Park - Glass Canopy</a>
@@ -1437,39 +761,6 @@ footer {
           <td class="nowrap">2027-01-15</td>
         </tr>
         
-        <tr data-search="nwod facility maintenance &amp; repair interior, department of the   561210 " data-naics="561210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/8eeb33f48c664cfa8042712710f17c42/view" target="_blank" rel="noopener noreferrer">NWOD FACILITY MAINTENANCE &amp; REPAIR</a>
-            <div class="bid-summary">Facilities Support Services solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
-        <tr data-search="j065--copy of brine maintenance svc  - base  4 oy [605] | pop: 02/01/2027 - 01/31/2032 veterans affairs, department of loma linda  238220 sdvosbc" data-naics="238220" data-state="" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/e5583747d6714ebbbd5a0a44d25aa329/view" target="_blank" rel="noopener noreferrer">J065--Copy of BRINE MAINTENANCE SVC  - Base  4 OY [605] | POP: 02/01/2027 - 01/31/2032</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Loma Linda (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Loma Linda</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
-        <tr data-search="air force contract augmentation program (afcap) vi dept of defense   561210 " data-naics="561210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ee33de2670684d00b977017122c39ab8/view" target="_blank" rel="noopener noreferrer">Air Force Contract Augmentation Program (AFCAP) VI</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
         <tr data-search="hvac replacement - mount baker-snoqualmie national forest agriculture, department of darrington wa 238220 sba" data-naics="238220" data-state="WA" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/3175aa9e3c05493694bdb3052a7ca56b/view" target="_blank" rel="noopener noreferrer">HVAC Replacement - Mount Baker-Snoqualmie National Forest</a>
@@ -1478,17 +769,6 @@ footer {
           <td class="nowrap"><a href="/trades/238220">238220</a></td>
           <td class="nowrap">Darrington, WA</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-15</td>
-        </tr>
-        
-        <tr data-search="custodial services at aviano air base, italy dept of defense aviano it-pn 561720 " data-naics="561720" data-state="IT-PN" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/fbb53730f3e54c1f893a47cddac92cd9/view" target="_blank" rel="noopener noreferrer">Custodial Services at Aviano Air Base, Italy</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in Aviano, IT-PN (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Aviano, IT-PN</td>
-          <td class="hide-sm nowrap">Open</td>
           <td class="nowrap">2027-01-15</td>
         </tr>
         
@@ -1514,61 +794,6 @@ footer {
           <td class="nowrap">2027-01-18</td>
         </tr>
         
-        <tr data-search="blanket  purchase agreement for hvac services state, department of  pt-11 238220 none" data-naics="238220" data-state="PT-11" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2ef3ecd78d2547648a24f84e32c8d13e/view" target="_blank" rel="noopener noreferrer">Blanket  Purchase Agreement for HVAC Services</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from STATE, DEPARTMENT OF in PT-11 (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">PT-11</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2027-01-19</td>
-        </tr>
-        
-        <tr data-search="tenkiller 15kv switchgear and station service replacement dept of defense   238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/d8161ce5d3774636940577cbe9baaf12/view" target="_blank" rel="noopener noreferrer">TENKILLER 15KV SWITCHGEAR AND STATION SERVICE REPLACEMENT</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-19</td>
-        </tr>
-        
-        <tr data-search="beaufort multi-function support services (mfss) dept of defense   561210 " data-naics="561210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0602f2e3aaa1414d826ed1321f98b0f7/view" target="_blank" rel="noopener noreferrer">Beaufort Multi-Function Support Services (MFSS)</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-19</td>
-        </tr>
-        
-        <tr data-search="z1da--fix legionella deficiencies construction  676-22-101 veterans affairs, department of tomah wi 238220 sdvosbc" data-naics="238220" data-state="WI" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0ef372a88e2f494dafe6ac3afe27f8ce/view" target="_blank" rel="noopener noreferrer">Z1DA--Fix Legionella Deficiencies Construction  676-22-101</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Tomah, WI (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Tomah, WI</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2027-01-20</td>
-        </tr>
-        
-        <tr data-search="z--rosebud agency hvac upgrade interior, department of the   238220 isbee" data-naics="238220" data-state="" data-setaside="ISBEE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/91eeac52727a452897adfa3357c68817/view" target="_blank" rel="noopener noreferrer">Z--Rosebud Agency HVAC Upgrade</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">ISBEE</span></td>
-          <td class="nowrap">2027-01-20</td>
-        </tr>
-        
         <tr data-search="albuquerque artcc - cooling tower secondary water source transportation, department of  nm 238220 sba" data-naics="238220" data-state="NM" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/e95de9b5f7ac41d39f35ab29f6d651b6/view" target="_blank" rel="noopener noreferrer">Albuquerque ARTCC - Cooling Tower Secondary Water Source</a>
@@ -1589,28 +814,6 @@ footer {
           <td class="nowrap">Buffalo, NY</td>
           <td class="hide-sm nowrap">Open</td>
           <td class="nowrap">2027-01-20</td>
-        </tr>
-        
-        <tr data-search="n6449827r0008 dept of defense   561210 " data-naics="561210" data-state="" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/bf759920a4bb4b9b9b2bf2a99a114c99/view" target="_blank" rel="noopener noreferrer">N6449827R0008</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">2027-01-22</td>
-        </tr>
-        
-        <tr data-search="teguc - cold rooms for morgue in choluteca state, department of tegucigalpa hn-fm 238220 none" data-naics="238220" data-state="HN-FM" data-setaside="NONE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ed68d5a5c19d42eea7b47d191d98e6c7/view" target="_blank" rel="noopener noreferrer">TEGUC - Cold Rooms for Morgue in Choluteca</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from STATE, DEPARTMENT OF in Tegucigalpa, HN-FM (NONE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Tegucigalpa, HN-FM</td>
-          <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
-          <td class="nowrap">2027-01-22</td>
         </tr>
         
         <tr data-search="boston artcc lighting and dimming system transportation, department of nashua nh 238210 none" data-naics="238210" data-state="NH" data-setaside="NONE">
@@ -1646,61 +849,6 @@ footer {
           <td class="nowrap">2027-01-26</td>
         </tr>
         
-        <tr data-search="naval research laboratory (nrl) facility support services (fss) dept of defense   561210 sba" data-naics="561210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/0c03a08e1ddf4600baefd09d0db9c0fd/view" target="_blank" rel="noopener noreferrer">NAVAL RESEARCH LABORATORY (NRL) FACILITY SUPPORT SERVICES (FSS)</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-28</td>
-        </tr>
-        
-        <tr data-search="pine ridge led lighting replacement health and human services, department of pine ridge sd 238210 isbee" data-naics="238210" data-state="SD" data-setaside="ISBEE">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/2215fb6809c842bdb788e0deae7327b8/view" target="_blank" rel="noopener noreferrer">Pine Ridge LED Lighting Replacement</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from HEALTH AND HUMAN SERVICES, DEPARTMENT OF in Pine Ridge, SD (ISBEE).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Pine Ridge, SD</td>
-          <td class="hide-sm nowrap"><span class="badge">ISBEE</span></td>
-          <td class="nowrap">2027-01-29</td>
-        </tr>
-        
-        <tr data-search="fort leonard wood basops solicitation dept of defense   561210 8a" data-naics="561210" data-state="" data-setaside="8A">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ed49ccbc99744386a63b8e536d87c23d/view" target="_blank" rel="noopener noreferrer">Fort Leonard Wood BASOPS Solicitation</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (8A).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">8A</span></td>
-          <td class="nowrap">2027-01-29</td>
-        </tr>
-        
-        <tr data-search="fire alarm  replacement idiq state, department of 3245 va 238210 sba" data-naics="238210" data-state="VA" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/c93b016264554f9c8072c24d3e042697/view" target="_blank" rel="noopener noreferrer">FIRE ALARM  REPLACEMENT IDIQ</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from STATE, DEPARTMENT OF in 3245, VA (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">3245, VA</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-01-31</td>
-        </tr>
-        
-        <tr data-search="wcf electrical substation upgrade treasury, department of the fort worth tx 238210 sdvosbc" data-naics="238210" data-state="TX" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/c19174d46685441c81ef8d8aacbc6947/view" target="_blank" rel="noopener noreferrer">WCF Electrical Substation Upgrade</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from TREASURY, DEPARTMENT OF THE in Fort Worth, TX (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Fort Worth, TX</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2027-02-01</td>
-        </tr>
-        
         <tr data-search="flatwoods jcc multiple building hvac repair agriculture, department of coeburn va 238220 sba" data-naics="238220" data-state="VA" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/5c3a62167882474db51d25b584d6a795/view" target="_blank" rel="noopener noreferrer">Flatwoods JCC Multiple Building HVAC Repair</a>
@@ -1709,6 +857,17 @@ footer {
           <td class="nowrap"><a href="/trades/238220">238220</a></td>
           <td class="nowrap">Coeburn, VA</td>
           <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
+          <td class="nowrap">2027-02-01</td>
+        </tr>
+        
+        <tr data-search="wcf electrical substation upgrade amendment 003 treasury, department of the fort worth tx 238210 sdvosbc" data-naics="238210" data-state="TX" data-setaside="SDVOSBC">
+          <td>
+            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ca60e25dfcc8494c9e3cba034e26e9f2/view" target="_blank" rel="noopener noreferrer">WCF Electrical Substation Upgrade Amendment 003</a>
+            <div class="bid-summary">Electrical &amp; Wiring solicitation from TREASURY, DEPARTMENT OF THE in Fort Worth, TX (SDVOSBC).</div>
+          </td>
+          <td class="nowrap"><a href="/trades/238210">238210</a></td>
+          <td class="nowrap">Fort Worth, TX</td>
+          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
           <td class="nowrap">2027-02-01</td>
         </tr>
         
@@ -1755,157 +914,116 @@ footer {
           <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
           <td class="nowrap">2027-02-05</td>
         </tr>
-        
-        <tr data-search="636-27-702 ehrm ddpo 2.0 veterans affairs, department of omaha ne 238210 sdvosbc" data-naics="238210" data-state="NE" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/41a3259a76d34fd3ab1aa16b66f3e1ef/view" target="_blank" rel="noopener noreferrer">636-27-702 EHRM DDPO 2.0</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Omaha, NE (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Omaha, NE</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">2027-02-12</td>
-        </tr>
-        
-        <tr data-search="z1da--526-21-105 - replace fire alarm system veterans affairs, department of bronx  238210 sba" data-naics="238210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/1b6aab589e6942889249015c1e9537bb/view" target="_blank" rel="noopener noreferrer">Z1DA--526-21-105 - REPLACE FIRE ALARM SYSTEM</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Bronx (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Bronx</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-02-16</td>
-        </tr>
-        
-        <tr data-search="fort stewart base operations - w5168w26ra014 dept of defense   561210 sba" data-naics="561210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/4b8394abd0b64061a7cfefbd7770e1df/view" target="_blank" rel="noopener noreferrer">Fort Stewart Base Operations - W5168W26RA014</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-03-01</td>
-        </tr>
-        
-        <tr data-search="fort benning base operations - w5168w26ra015 dept of defense   561210 sba" data-naics="561210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/3139fb66e9dc4919b76a4025b0f95e54/view" target="_blank" rel="noopener noreferrer">Fort Benning Base Operations - W5168W26RA015</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2027-03-01</td>
-        </tr>
-        
-        <tr data-search="y1dz--project: 556-24-114 update and replace remaining ats&#x27;s veterans affairs, department of   238210 sdvosbc" data-naics="238210" data-state="" data-setaside="SDVOSBC">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/7802a2a5855f4f04aeac78580c93f6c3/view" target="_blank" rel="noopener noreferrer">Y1DZ--PROJECT: 556-24-114 Update and Replace Remaining ATS&#x27;s</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (SDVOSBC).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SDVOSBC</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="janitorial services, recruiting centers, waterville and bangor, me dept of defense waterville me 561720 sba" data-naics="561720" data-state="ME" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/23f9334ee7da40d7b6475bb7ec55cffc/view" target="_blank" rel="noopener noreferrer">Janitorial Services, Recruiting Centers, Waterville and Bangor, ME</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in Waterville, ME (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Waterville, ME</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="office janitorial services, otter brook lake and surry mountain lake, keene and surry, nh dept of defense keene nh 561720 sba" data-naics="561720" data-state="NH" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/d769bec0541c47e38f7b38d19610b662/view" target="_blank" rel="noopener noreferrer">Office Janitorial Services, Otter Brook Lake and Surry Mountain Lake, Keene and Surry, NH</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in Keene, NH (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Keene, NH</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="hvac maintenance services at u.s. embassy singapore state, department of singapore sg-01 238220 " data-naics="238220" data-state="SG-01" data-setaside="OPEN">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/9780371dd5324420b17783448a7a3d5f/view" target="_blank" rel="noopener noreferrer">HVAC Maintenance Services at U.S. Embassy Singapore</a>
-            <div class="bid-summary">Plumbing, Heating &amp; HVAC solicitation from STATE, DEPARTMENT OF in Singapore, SG-01 (Open competition).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238220">238220</a></td>
-          <td class="nowrap">Singapore, SG-01</td>
-          <td class="hide-sm nowrap">Open</td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="kaw lake pcmc dept of defense   561210 sba" data-naics="561210" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/156788e9f43449f585927cd44cd1bd51/view" target="_blank" rel="noopener noreferrer">Kaw Lake PCMC</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="janitorial services, recruiting centers, 3 locations in maine dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/4929b1063b1d4f9a86be56697f4b62aa/view" target="_blank" rel="noopener noreferrer">Janitorial Services, Recruiting Centers, 3 locations in Maine</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="janitorial services, recruiting centers, nh and vt dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ec4b0ba7deed48ce8b7d164962efc657/view" target="_blank" rel="noopener noreferrer">Janitorial Services, Recruiting Centers, NH and VT</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="janitorial services, recruiting centers, locations in nh and me dept of defense   561720 sba" data-naics="561720" data-state="" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/f8b67b7c71594c278eb718e8c3ef5399/view" target="_blank" rel="noopener noreferrer">Janitorial Services, Recruiting Centers, Locations in NH and ME</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">US</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
-        
-        <tr data-search="bullet traps operation and maintenance/lead cleaning for breach and shooting houses dept of defense camp lejeune nc 561210 sba" data-naics="561210" data-state="NC" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/ca5a1b22814442cda76e8292350092b3/view" target="_blank" rel="noopener noreferrer">Bullet Traps Operation and Maintenance/Lead Cleaning for Breach and Shooting Houses</a>
-            <div class="bid-summary">Facilities Support Services solicitation from DEPT OF DEFENSE in Camp Lejeune, NC (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561210">561210</a></td>
-          <td class="nowrap">Camp Lejeune, NC</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
         </tbody>
     </table>
     
     </section>
 
-    <section class="section">
+    
+    <section class="section" id="upcoming">
+      <h2>Upcoming: Not Accepting Bids Yet (15)</h2>
+      <p class="section-note">Presolicitations announce work an agency plans to put out for bid. They are not accepting bids yet and are not counted as open bids. Follow them on SAM.gov for the solicitation.</p>
+      <table class="secondary">
+        <thead><tr><th>Presolicitation</th><th>NAICS</th><th>Location</th><th>Response date on SAM.gov</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/0b32ef4f65454165ae5d6b0a40e8eb45/view" target="_blank" rel="noopener noreferrer">PM &amp; CERT BACKFLOW PREVENTION DEVICES</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/0b32ef4f65454165ae5d6b0a40e8eb45/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">CA</td>
+          <td class="nowrap">2026-12-21</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/f9c10a9aa2c8409a892bac25139d619b/view" target="_blank" rel="noopener noreferrer">Multi-Function Support Services (MFSS) at Naval Hospital Beaufort, Marine Corps Recruit Depot Parris Island, and Marine Corps Air Station Beaufort, SC</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/f9c10a9aa2c8409a892bac25139d619b/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/561210">561210</a></td>
+          <td class="nowrap">3772, SC</td>
+          <td class="nowrap">2026-12-21</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/5db50be4d55d4f42b578f6fee539ca6f/view" target="_blank" rel="noopener noreferrer">J045--WV MEP Maintenance and Repair BPA RFQ  West Virginia VAMCs Only (3 VAMCs)  Will be set aside as Tiered Evaluation including  SDVOSB, VOSB and SB IAW VAAR 819.7010</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/5db50be4d55d4f42b578f6fee539ca6f/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/561210">561210</a></td>
+          <td class="nowrap">Numerous Locations, WV</td>
+          <td class="nowrap">2026-12-28</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/25b5448f9a4f484fb18e67fa38b6546d/view" target="_blank" rel="noopener noreferrer">6730--FY27 Remove/Install Two (2)  Commercial-Grade Laser/LED Projectors</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/25b5448f9a4f484fb18e67fa38b6546d/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238210">238210</a></td>
+          <td class="nowrap">Orlando, FL</td>
+          <td class="nowrap">2026-12-31</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/5a561863efe94323a4cdaaaa978325c3/view" target="_blank" rel="noopener noreferrer">BASE OPERATIONS SUPPORT (BOS) SERVICES AT THE U.S. MARINE CORPS BASE QUANTICO (MCBQ), VIRGINIA AND OUTLYING AREA</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/5a561863efe94323a4cdaaaa978325c3/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/561210">561210</a></td>
+          <td class="nowrap">Quantico, VA</td>
+          <td class="nowrap">2027-01-02</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/9ddf47fa6b3b4a2b9317c23213db0ce7/view" target="_blank" rel="noopener noreferrer">H245--FY27 - VA WNY Backflow Testing (B 4OPT)</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/9ddf47fa6b3b4a2b9317c23213db0ce7/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">Buffalo, NY</td>
+          <td class="nowrap">2027-01-04</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/eed2b2438297498780a96c4e42e61119/view" target="_blank" rel="noopener noreferrer">Diamond Lake RS Duplex HVAC Replacements</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/eed2b2438297498780a96c4e42e61119/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">Idleyld Park, OR</td>
+          <td class="nowrap">2027-01-05</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/ce1e6a4e9c474b18afa1cebfce4e9b50/view" target="_blank" rel="noopener noreferrer">Replace B28 AHU 1, 4, 18, 9A, 9B, OR Chiller</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/ce1e6a4e9c474b18afa1cebfce4e9b50/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">Amarillo, TX</td>
+          <td class="nowrap">2027-01-15</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/0ef372a88e2f494dafe6ac3afe27f8ce/view" target="_blank" rel="noopener noreferrer">Z1DA--Fix Legionella Deficiencies Construction  676-22-101</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/0ef372a88e2f494dafe6ac3afe27f8ce/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238220">238220</a></td>
+          <td class="nowrap">Tomah, WI</td>
+          <td class="nowrap">2027-01-20</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/2215fb6809c842bdb788e0deae7327b8/view" target="_blank" rel="noopener noreferrer">Pine Ridge LED Lighting Replacement</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/2215fb6809c842bdb788e0deae7327b8/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238210">238210</a></td>
+          <td class="nowrap">Pine Ridge, SD</td>
+          <td class="nowrap">2027-01-29</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/c93b016264554f9c8072c24d3e042697/view" target="_blank" rel="noopener noreferrer">FIRE ALARM  REPLACEMENT IDIQ</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/c93b016264554f9c8072c24d3e042697/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238210">238210</a></td>
+          <td class="nowrap">3245, VA</td>
+          <td class="nowrap">2027-01-31</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/41a3259a76d34fd3ab1aa16b66f3e1ef/view" target="_blank" rel="noopener noreferrer">636-27-702 EHRM DDPO 2.0</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/41a3259a76d34fd3ab1aa16b66f3e1ef/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/238210">238210</a></td>
+          <td class="nowrap">Omaha, NE</td>
+          <td class="nowrap">2027-02-12</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/23f9334ee7da40d7b6475bb7ec55cffc/view" target="_blank" rel="noopener noreferrer">Janitorial Services, Recruiting Centers, Waterville and Bangor, ME</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/23f9334ee7da40d7b6475bb7ec55cffc/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/561720">561720</a></td>
+          <td class="nowrap">Waterville, ME</td>
+          <td class="nowrap">Not listed</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/d769bec0541c47e38f7b38d19610b662/view" target="_blank" rel="noopener noreferrer">Office Janitorial Services, Otter Brook Lake and Surry Mountain Lake, Keene and Surry, NH</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/d769bec0541c47e38f7b38d19610b662/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/561720">561720</a></td>
+          <td class="nowrap">Keene, NH</td>
+          <td class="nowrap">Not listed</td>
+        </tr>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/ca5a1b22814442cda76e8292350092b3/view" target="_blank" rel="noopener noreferrer">Bullet Traps Operation and Maintenance/Lead Cleaning for Breach and Shooting Houses</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/ca5a1b22814442cda76e8292350092b3/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/561210">561210</a></td>
+          <td class="nowrap">Camp Lejeune, NC</td>
+          <td class="nowrap">Not listed</td>
+        </tr></tbody>
+      </table>
+    </section>
+    
+    
+
+    <section class="section" id="state-links">
       <h2>Browse by U.S. State or D.C.</h2>
-      <div class="state-pills"><a class="state-pill" href="/states/ak">AK (2)</a><a class="state-pill" href="/states/ar">AR (1)</a><a class="state-pill" href="/states/az">AZ (1)</a><a class="state-pill" href="/states/ca">CA (11)</a><a class="state-pill" href="/states/co">CO (3)</a><a class="state-pill" href="/states/dc">DC (1)</a><a class="state-pill" href="/states/fl">FL (3)</a><a class="state-pill" href="/states/ia">IA (2)</a><a class="state-pill" href="/states/id">ID (1)</a><a class="state-pill" href="/states/il">IL (1)</a><a class="state-pill" href="/states/in">IN (1)</a><a class="state-pill" href="/states/ks">KS (1)</a><a class="state-pill" href="/states/ky">KY (1)</a><a class="state-pill" href="/states/md">MD (1)</a><a class="state-pill" href="/states/me">ME (1)</a><a class="state-pill" href="/states/mo">MO (2)</a><a class="state-pill" href="/states/nc">NC (5)</a><a class="state-pill" href="/states/ne">NE (2)</a><a class="state-pill" href="/states/nh">NH (3)</a><a class="state-pill" href="/states/nj">NJ (1)</a><a class="state-pill" href="/states/nm">NM (3)</a><a class="state-pill" href="/states/ny">NY (2)</a><a class="state-pill" href="/states/or">OR (1)</a><a class="state-pill" href="/states/ri">RI (1)</a><a class="state-pill" href="/states/sc">SC (2)</a><a class="state-pill" href="/states/sd">SD (4)</a><a class="state-pill" href="/states/tn">TN (1)</a><a class="state-pill" href="/states/tx">TX (7)</a><a class="state-pill" href="/states/va">VA (4)</a><a class="state-pill" href="/states/vt">VT (1)</a><a class="state-pill" href="/states/wa">WA (1)</a><a class="state-pill" href="/states/wi">WI (2)</a><a class="state-pill" href="/states/wv">WV (3)</a><a class="state-pill" href="/states/wy">WY (1)</a></div>
+      <div class="state-pills"><a class="state-pill" href="/states/ak">AK (1)</a><a class="state-pill" href="/states/ar">AR (1)</a><a class="state-pill" href="/states/az">AZ (1)</a><a class="state-pill" href="/states/ca">CA (9)</a><a class="state-pill" href="/states/co">CO (5)</a><a class="state-pill" href="/states/dc">DC (1)</a><a class="state-pill" href="/states/fl">FL (2)</a><a class="state-pill" href="/states/ia">IA (2)</a><a class="state-pill" href="/states/id">ID (1)</a><a class="state-pill" href="/states/il">IL (1)</a><a class="state-pill" href="/states/in">IN (1)</a><a class="state-pill" href="/states/ks">KS (1)</a><a class="state-pill" href="/states/ky">KY (1)</a><a class="state-pill" href="/states/md">MD (1)</a><a class="state-pill" href="/states/me">ME (0)</a><a class="state-pill" href="/states/mo">MO (3)</a><a class="state-pill" href="/states/nc">NC (4)</a><a class="state-pill" href="/states/ne">NE (1)</a><a class="state-pill" href="/states/nh">NH (2)</a><a class="state-pill" href="/states/nj">NJ (0)</a><a class="state-pill" href="/states/nm">NM (2)</a><a class="state-pill" href="/states/nv">NV (1)</a><a class="state-pill" href="/states/ny">NY (1)</a><a class="state-pill" href="/states/or">OR (0)</a><a class="state-pill" href="/states/pa">PA (0)</a><a class="state-pill" href="/states/ri">RI (1)</a><a class="state-pill" href="/states/sc">SC (1)</a><a class="state-pill" href="/states/sd">SD (3)</a><a class="state-pill" href="/states/tn">TN (1)</a><a class="state-pill" href="/states/tx">TX (6)</a><a class="state-pill" href="/states/va">VA (3)</a><a class="state-pill" href="/states/vt">VT (1)</a><a class="state-pill" href="/states/wa">WA (1)</a><a class="state-pill" href="/states/wi">WI (1)</a><a class="state-pill" href="/states/wv">WV (2)</a><a class="state-pill" href="/states/wy">WY (0)</a></div>
     </section>
     
 </main>

@@ -118,6 +118,10 @@ td {
 }
 .bid-title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
 .bid-summary { font-size: 13px; color: var(--muted); }
+.section-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+.badge-wait { background: #eef2ff; color: #3730a3; }
+.badge-check { background: #fffbeb; color: #92400e; }
+table.secondary { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .state-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .state-pill {
@@ -158,7 +162,7 @@ footer {
           <span class="badge">State Hub · NM</span>
           <h1 style="margin-top:8px;">Federal Trade &amp; Facilities Bids in NM</h1>
           <p>Active SAM.gov solicitations in NM across HVAC/Plumbing (238220), Electrical (238210), Janitorial (561720), and Facilities Support (561210).</p>
-          <div class="meta-bar"><span><strong>3</strong> active bids</span><span>Updated: 2026-12-18T16:04:58Z</span></div>
+          <div class="meta-bar"><span><strong>2</strong> active bids</span><span>Updated: 2026-12-19T15:23:34Z</span></div>
         </section>
         
         <section class="section" id="get-featured">
@@ -171,8 +175,9 @@ footer {
           </div>
         </section>
         
-        <section class="section">
+        <section class="section" id="open-bids">
           <h2>Active Solicitations in NM</h2>
+          
           
     <table>
       <thead>
@@ -185,17 +190,6 @@ footer {
         </tr>
       </thead>
       <tbody>
-        <tr data-search="electrical upgrades to the gcafb/tanker base/fire cache agriculture, department of hurley nm 238210 sba" data-naics="238210" data-state="NM" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/bffe67c6f53e42aa9820b086bab1f681/view" target="_blank" rel="noopener noreferrer">Electrical Upgrades to the GCAFB/Tanker Base/Fire Cache</a>
-            <div class="bid-summary">Electrical &amp; Wiring solicitation from AGRICULTURE, DEPARTMENT OF in Hurley, NM (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/238210">238210</a></td>
-          <td class="nowrap">Hurley, NM</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">2026-12-18</td>
-        </tr>
-        
         <tr data-search="zuni comprehensive community health center (zcchc) cooling tower repair by replacement health and human services, department of zuni nm 238220 sba" data-naics="238220" data-state="NM" data-setaside="SBA">
           <td>
             <a class="bid-title" href="https://sam.gov/workspace/contract/opp/fba2ac7d3fc24ab094ca905b6fa33619/view" target="_blank" rel="noopener noreferrer">Zuni Comprehensive Community Health Center (ZCCHC) Cooling Tower Repair by Replacement</a>
@@ -221,6 +215,8 @@ footer {
     </table>
     
         </section>
+        
+        
         
 </main>
 <footer>

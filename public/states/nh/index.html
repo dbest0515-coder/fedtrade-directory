@@ -118,6 +118,10 @@ td {
 }
 .bid-title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
 .bid-summary { font-size: 13px; color: var(--muted); }
+.section-note { font-size: 14px; color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+.badge-wait { background: #eef2ff; color: #3730a3; }
+.badge-check { background: #fffbeb; color: #92400e; }
+table.secondary { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .state-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .state-pill {
@@ -158,7 +162,7 @@ footer {
           <span class="badge">State Hub · NH</span>
           <h1 style="margin-top:8px;">Federal Trade &amp; Facilities Bids in NH</h1>
           <p>Active SAM.gov solicitations in NH across HVAC/Plumbing (238220), Electrical (238210), Janitorial (561720), and Facilities Support (561210).</p>
-          <div class="meta-bar"><span><strong>3</strong> active bids</span><span>Updated: 2026-12-18T16:04:58Z</span></div>
+          <div class="meta-bar"><span><strong>2</strong> active bids</span><span>Updated: 2026-12-19T15:23:34Z</span></div>
         </section>
         
         <section class="section" id="get-featured">
@@ -171,8 +175,9 @@ footer {
           </div>
         </section>
         
-        <section class="section">
+        <section class="section" id="open-bids">
           <h2>Active Solicitations in NH</h2>
+          <p class="held-back" style="font-size:13px;color:var(--muted);margin:0 0 10px;">Not in the open-bid list: 1 presolicitations (not yet accepting bids).</p>
           
     <table>
       <thead>
@@ -206,21 +211,27 @@ footer {
           <td class="hide-sm nowrap"><span class="badge">NONE</span></td>
           <td class="nowrap">2027-01-23</td>
         </tr>
-        
-        <tr data-search="office janitorial services, otter brook lake and surry mountain lake, keene and surry, nh dept of defense keene nh 561720 sba" data-naics="561720" data-state="NH" data-setaside="SBA">
-          <td>
-            <a class="bid-title" href="https://sam.gov/workspace/contract/opp/d769bec0541c47e38f7b38d19610b662/view" target="_blank" rel="noopener noreferrer">Office Janitorial Services, Otter Brook Lake and Surry Mountain Lake, Keene and Surry, NH</a>
-            <div class="bid-summary">Janitorial Services solicitation from DEPT OF DEFENSE in Keene, NH (SBA).</div>
-          </td>
-          <td class="nowrap"><a href="/trades/561720">561720</a></td>
-          <td class="nowrap">Keene, NH</td>
-          <td class="hide-sm nowrap"><span class="badge">SBA</span></td>
-          <td class="nowrap">See SAM</td>
-        </tr>
         </tbody>
     </table>
     
         </section>
+        
+    <section class="section" id="upcoming">
+      <h2>Upcoming: Not Accepting Bids Yet (1)</h2>
+      <p class="section-note">Presolicitations announce work an agency plans to put out for bid. They are not accepting bids yet and are not counted as open bids. Follow them on SAM.gov for the solicitation.</p>
+      <table class="secondary">
+        <thead><tr><th>Presolicitation</th><th>NAICS</th><th>Location</th><th>Response date on SAM.gov</th></tr></thead>
+        <tbody>
+        <tr>
+          <td><a class="bid-title" href="https://sam.gov/workspace/contract/opp/d769bec0541c47e38f7b38d19610b662/view" target="_blank" rel="noopener noreferrer">Office Janitorial Services, Otter Brook Lake and Surry Mountain Lake, Keene and Surry, NH</a><div class="bid-summary"><span class="badge badge-wait">Not accepting bids yet</span> <a href="https://sam.gov/workspace/contract/opp/d769bec0541c47e38f7b38d19610b662/view" target="_blank" rel="noopener noreferrer">View on SAM.gov</a></div></td>
+          <td class="nowrap"><a href="/trades/561720">561720</a></td>
+          <td class="nowrap">Keene, NH</td>
+          <td class="nowrap">Not listed</td>
+        </tr></tbody>
+      </table>
+    </section>
+    
+        
         
 </main>
 <footer>
