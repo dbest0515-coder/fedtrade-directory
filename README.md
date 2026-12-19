@@ -49,6 +49,9 @@ In your GitHub repo, go to **Settings → Secrets and variables → Actions → 
 
 ---
 
+## What the Site Lists
+`scripts/build_site.py` lists a notice only when `scripts/bid_status.py` confirms all three: its type is `Solicitation` or `Combined Synopsis/Solicitation`, its response deadline has not passed anywhere (a date-only deadline is not assumed to close at midnight, so it is held from about 10:00 UTC the day before until noon UTC the day after), and its place of performance is a U.S. state, D.C. or territory. Expired, overseas, presolicitation and uncertain notices stay in `data/bids.json` and are not counted as open bids. Two separate sections, never counted as open: **Upcoming** (confirmed-U.S. presolicitations not known to be expired or archived, labeled "Not accepting bids yet") and **Check deadline on SAM.gov** (confirmed-U.S. solicitations whose reported date has no closing time or time zone and has not definitely passed). Published state pages are kept and all stay linked from the homepage; a state with nothing confirmed says "No confirmed open bids for XX in this snapshot." Run `python3 scripts/report_bid_status.py` to see each notice's classification.
+
 ## Weekly 10-Minute Human Gate
 - New paid vendor submissions are saved with `"status": "pending_review"` in `data/featured_vendors.json` by default so link-spam cannot auto-publish. Change `"pending_review"` to `"active"` right in GitHub's web editor (or set `AUTO_APPROVE_VENDORS=true` in Vercel if you want instant auto-publish).
 - Check Stripe's Dispute dashboard once a week to stay well below the 0.75% dispute threshold.
