@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-20T15:34:23Z",
+  "updatedAt": "2026-12-21T19:41:12Z",
   "isSampleData": false,
-  "totalActive": 149,
+  "totalActive": 156,
   "bids": [
     {
       "noticeId": "28ce1188484c49ecaf253309c002dbf9",
@@ -70,23 +70,6 @@
       "responseDeadline": "2026-12-21",
       "samUrl": "https://sam.gov/workspace/contract/opp/0b32ef4f65454165ae5d6b0a40e8eb45/view",
       "aiSummary": "Plumbing, Heating & HVAC solicitation from VETERANS AFFAIRS, DEPARTMENT OF in CA (SDVOSBC)."
-    },
-    {
-      "noticeId": "ed1cef140ae94ce8b589acf4d9a704a2",
-      "solicitationNumber": "70T01027Q8404N001",
-      "title": "Janitorial Services for TSA at Pensacola International Airport (PNS)",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Combined Synopsis/Solicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "FL",
-      "city": "Pensacola",
-      "agency": "HOMELAND SECURITY, DEPARTMENT OF",
-      "postedDate": "2026-12-14",
-      "responseDeadline": "2026-12-21",
-      "samUrl": "https://sam.gov/workspace/contract/opp/ed1cef140ae94ce8b589acf4d9a704a2/view",
-      "aiSummary": "Janitorial Services solicitation from HOMELAND SECURITY, DEPARTMENT OF in Pensacola, FL (SBA)."
     },
     {
       "noticeId": "f9c10a9aa2c8409a892bac25139d619b",
@@ -208,23 +191,6 @@
       "aiSummary": "Plumbing, Heating & HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE)."
     },
     {
-      "noticeId": "bfd63da615ee45859792658828938736",
-      "solicitationNumber": "W912PM27QA005",
-      "title": "Philpott Salthouse Electrical Upgrade",
-      "naicsCode": "238210",
-      "tradeLabel": "Electrical & Wiring",
-      "noticeType": "Solicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "",
-      "city": "",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-12-08",
-      "responseDeadline": "2026-12-22",
-      "samUrl": "https://sam.gov/workspace/contract/opp/bfd63da615ee45859792658828938736/view",
-      "aiSummary": "Electrical & Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
-    },
-    {
       "noticeId": "9d6593971833428c816f726db6462672",
       "solicitationNumber": "140A0427Q0018",
       "title": "J--Plumbing Systems Assessment, BIA",
@@ -257,23 +223,6 @@
       "responseDeadline": "2026-12-22",
       "samUrl": "https://sam.gov/workspace/contract/opp/9ab9e098593c434aa3d145be2a2e5266/view",
       "aiSummary": "Electrical & Wiring solicitation from HOMELAND SECURITY, DEPARTMENT OF in Alameda, CA (SBA)."
-    },
-    {
-      "noticeId": "aedcd26012ca4869be1b9acad7113d3f",
-      "solicitationNumber": "36C24527Q0059_1",
-      "title": "J061--REQUEST FOR QUOTES - Triennial Electrical Inspection and  Preventative Maintenance Service -  Louis A Johnson VA Medical Center  36C24527Q0059",
-      "naicsCode": "238210",
-      "tradeLabel": "Electrical & Wiring",
-      "noticeType": "Combined Synopsis/Solicitation",
-      "setAside": "SDVOSBC",
-      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
-      "state": "WV",
-      "city": "Clarksburg",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
-      "postedDate": "2026-12-16",
-      "responseDeadline": "2026-12-22",
-      "samUrl": "https://sam.gov/workspace/contract/opp/aedcd26012ca4869be1b9acad7113d3f/view",
-      "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Clarksburg, WV (SDVOSBC)."
     },
     {
       "noticeId": "6c5f772a6e8f4c519ffe4b41846ffa6e",
@@ -310,6 +259,40 @@
       "aiSummary": "Electrical & Wiring solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA)."
     },
     {
+      "noticeId": "c6f7ea3decf74d36968a476df3d7c75d",
+      "solicitationNumber": "36C24527Q0059_1",
+      "title": "J061--REQUEST FOR QUOTES - Triennial Electrical Inspection and  Preventative Maintenance Service -  Louis A Johnson VA Medical Center  36C24527Q0059",
+      "naicsCode": "238210",
+      "tradeLabel": "Electrical & Wiring",
+      "noticeType": "Combined Synopsis/Solicitation",
+      "setAside": "SDVOSBC",
+      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+      "state": "WV",
+      "city": "Clarksburg",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2026-12-22",
+      "samUrl": "https://sam.gov/workspace/contract/opp/c6f7ea3decf74d36968a476df3d7c75d/view",
+      "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Clarksburg, WV (SDVOSBC)."
+    },
+    {
+      "noticeId": "c2527af06ea04dc6bb297cb89f48f6df",
+      "solicitationNumber": "W912PM27QA005",
+      "title": "Philpott Salthouse Electrical Upgrade",
+      "naicsCode": "238210",
+      "tradeLabel": "Electrical & Wiring",
+      "noticeType": "Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "",
+      "city": "",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2026-12-22",
+      "samUrl": "https://sam.gov/workspace/contract/opp/c2527af06ea04dc6bb297cb89f48f6df/view",
+      "aiSummary": "Electrical & Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
+    },
+    {
       "noticeId": "b7b5541b35374aa98d5385ae21c440c4",
       "solicitationNumber": "140P1426R0036",
       "title": "H--FOBU-INSTALL FIRE SUPPRESSION SYSTEM",
@@ -325,23 +308,6 @@
       "responseDeadline": "2026-12-23",
       "samUrl": "https://sam.gov/workspace/contract/opp/b7b5541b35374aa98d5385ae21c440c4/view",
       "aiSummary": "Plumbing, Heating & HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (Open competition)."
-    },
-    {
-      "noticeId": "a311922c58d747ddb1156fbedfeced6b",
-      "solicitationNumber": "36C24227Q0150",
-      "title": "J059--Albany Transformer Testing & Service",
-      "naicsCode": "238210",
-      "tradeLabel": "Electrical & Wiring",
-      "noticeType": "Solicitation",
-      "setAside": "",
-      "setAsideDesc": "",
-      "state": "",
-      "city": "",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
-      "postedDate": "2026-12-10",
-      "responseDeadline": "2026-12-23",
-      "samUrl": "https://sam.gov/workspace/contract/opp/a311922c58d747ddb1156fbedfeced6b/view",
-      "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition)."
     },
     {
       "noticeId": "256ce21c38774104aa8f71d3343ac913",
@@ -480,6 +446,23 @@
       "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
+      "noticeId": "bdc817625f0544d1bfb57dfe65cf74a7",
+      "solicitationNumber": "70T01027Q8404N001",
+      "title": "Janitorial Services for TSA at Pensacola International Airport (PNS)",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Combined Synopsis/Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "FL",
+      "city": "Pensacola",
+      "agency": "HOMELAND SECURITY, DEPARTMENT OF",
+      "postedDate": "2026-12-20",
+      "responseDeadline": "2026-12-28",
+      "samUrl": "https://sam.gov/workspace/contract/opp/bdc817625f0544d1bfb57dfe65cf74a7/view",
+      "aiSummary": "Janitorial Services solicitation from HOMELAND SECURITY, DEPARTMENT OF in Pensacola, FL (SBA)."
+    },
+    {
       "noticeId": "21bc8984c1b7410c917be56b88a3eb10",
       "solicitationNumber": "15BBNF27Q50100001",
       "title": "Install Generator- FCI Bastrop",
@@ -546,6 +529,57 @@
       "responseDeadline": "2026-12-29",
       "samUrl": "https://sam.gov/workspace/contract/opp/907bb42415aa4b69a668f5f70f1770c3/view",
       "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in NC (NONE)."
+    },
+    {
+      "noticeId": "ca4c301fe7b0451cab9b4d600edcef9b",
+      "solicitationNumber": "RFQ1842730",
+      "title": "HVAC and ELECTRICAL INFASTRUCTURE",
+      "naicsCode": "238210",
+      "tradeLabel": "Electrical & Wiring",
+      "noticeType": "Presolicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "",
+      "city": "",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2026-12-29",
+      "samUrl": "https://sam.gov/workspace/contract/opp/ca4c301fe7b0451cab9b4d600edcef9b/view",
+      "aiSummary": "Electrical & Wiring solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
+    },
+    {
+      "noticeId": "a2b3826313714d8e8a2b515fd68441e8",
+      "solicitationNumber": "36C24227Q0150",
+      "title": "J059--Albany Transformer Testing & Service",
+      "naicsCode": "238210",
+      "tradeLabel": "Electrical & Wiring",
+      "noticeType": "Solicitation",
+      "setAside": "",
+      "setAsideDesc": "",
+      "state": "",
+      "city": "",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2026-12-29",
+      "samUrl": "https://sam.gov/workspace/contract/opp/a2b3826313714d8e8a2b515fd68441e8/view",
+      "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (Open competition)."
+    },
+    {
+      "noticeId": "6f1982b589584d1981686024b66c446b",
+      "solicitationNumber": "124PSA27Q0076",
+      "title": "Janitorial Services",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Combined Synopsis/Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "PA",
+      "city": "New Holland",
+      "agency": "AGRICULTURE, DEPARTMENT OF",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2026-12-29",
+      "samUrl": "https://sam.gov/workspace/contract/opp/6f1982b589584d1981686024b66c446b/view",
+      "aiSummary": "Janitorial Services solicitation from AGRICULTURE, DEPARTMENT OF in New Holland, PA (SBA)."
     },
     {
       "noticeId": "610022cfbd33422c8541336240ab5d77",
@@ -769,6 +803,23 @@
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Quantico, VA (8A)."
     },
     {
+      "noticeId": "1340c38fb14843669db4840c965326ab",
+      "solicitationNumber": "52000PR270002060",
+      "title": "NMLBS-Annual Fire Inspection 6 Assets",
+      "naicsCode": "238220",
+      "tradeLabel": "Plumbing, Heating & HVAC",
+      "noticeType": "Combined Synopsis/Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "WA",
+      "city": "Ilwaco",
+      "agency": "HOMELAND SECURITY, DEPARTMENT OF",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2027-01-03",
+      "samUrl": "https://sam.gov/workspace/contract/opp/1340c38fb14843669db4840c965326ab/view",
+      "aiSummary": "Plumbing, Heating & HVAC solicitation from HOMELAND SECURITY, DEPARTMENT OF in Ilwaco, WA (SBA)."
+    },
+    {
       "noticeId": "5b7d1dbe3eb641f3b7a2a1e3ed55ca26",
       "solicitationNumber": "140LL027Q0020",
       "title": "NHTIC HEATING COOLING PUMPS 2026/2027",
@@ -937,6 +988,23 @@
       "responseDeadline": "2027-01-04",
       "samUrl": "https://sam.gov/workspace/contract/opp/d606cec301da46a6b46ac1b749127813/view",
       "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
+    },
+    {
+      "noticeId": "1274c861d09945a6905f72a50aa1bea4",
+      "solicitationNumber": "36C78626Q50258",
+      "title": "Dayton National Cemetery Janitorial Services",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Combined Synopsis/Solicitation",
+      "setAside": "SDVOSBC",
+      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+      "state": "OH",
+      "city": "Dayton",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2027-01-04",
+      "samUrl": "https://sam.gov/workspace/contract/opp/1274c861d09945a6905f72a50aa1bea4/view",
+      "aiSummary": "Janitorial Services solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Dayton, OH (SDVOSBC)."
     },
     {
       "noticeId": "eed2b2438297498780a96c4e42e61119",
@@ -1177,6 +1245,23 @@
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
+      "noticeId": "bd01830942d4438caa732e545af20c8a",
+      "solicitationNumber": "36C25027Q0094",
+      "title": "Battle Creek VAMC Annual Diesel Fuel Tank Services",
+      "naicsCode": "561210",
+      "tradeLabel": "Facilities Support Services",
+      "noticeType": "Solicitation",
+      "setAside": "SDVOSBC",
+      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+      "state": "MI",
+      "city": "Battle Creek",
+      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2027-01-05",
+      "samUrl": "https://sam.gov/workspace/contract/opp/bd01830942d4438caa732e545af20c8a/view",
+      "aiSummary": "Facilities Support Services solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Battle Creek, MI (SDVOSBC)."
+    },
+    {
       "noticeId": "fba2ac7d3fc24ab094ca905b6fa33619",
       "solicitationNumber": "75H70127R00002",
       "title": "Zuni Comprehensive Community Health Center (ZCCHC) Cooling Tower Repair by Replacement",
@@ -1245,23 +1330,6 @@
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Mountain Home, AR (SBA)."
     },
     {
-      "noticeId": "963f2348bc46411786fd733e5d6ce518",
-      "solicitationNumber": "1240LP27Q0013",
-      "title": "Eagle RD/Holy Cross RD Janitorial Services",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Combined Synopsis/Solicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "CO",
-      "city": "Minturn",
-      "agency": "AGRICULTURE, DEPARTMENT OF",
-      "postedDate": "2026-12-18",
-      "responseDeadline": "2027-01-06",
-      "samUrl": "https://sam.gov/workspace/contract/opp/963f2348bc46411786fd733e5d6ce518/view",
-      "aiSummary": "Janitorial Services solicitation from AGRICULTURE, DEPARTMENT OF in Minturn, CO (SBA)."
-    },
-    {
       "noticeId": "f8bfbf4646a642f8bf19bf9294846bee",
       "solicitationNumber": "0011",
       "title": "N62473-24-R-3210 Amendment",
@@ -1294,6 +1362,23 @@
       "responseDeadline": "2027-01-06",
       "samUrl": "https://sam.gov/workspace/contract/opp/6267fbe0b4444b03837157c03796f7f7/view",
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in 0, TN (SBA)."
+    },
+    {
+      "noticeId": "2e43704adbfd418a8d63f3ea98e9e2a3",
+      "solicitationNumber": "1240LP27Q0013",
+      "title": "Eagle RD/Holy Cross RD Janitorial Services",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Combined Synopsis/Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "CO",
+      "city": "Minturn",
+      "agency": "AGRICULTURE, DEPARTMENT OF",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2027-01-06",
+      "samUrl": "https://sam.gov/workspace/contract/opp/2e43704adbfd418a8d63f3ea98e9e2a3/view",
+      "aiSummary": "Janitorial Services solicitation from AGRICULTURE, DEPARTMENT OF in Minturn, CO (SBA)."
     },
     {
       "noticeId": "0cb1fed511154aad805f1aeda31be655",
@@ -1602,7 +1687,24 @@
       "aiSummary": "Plumbing, Heating & HVAC solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
-      "noticeId": "cccadfb610094a32a5f6523ab1de13fd",
+      "noticeId": "ad810462985f40a38577b1daf3a3d780",
+      "solicitationNumber": "FA564126R0005",
+      "title": "T\u00fcrkiye Base Operations Support Acquisition (T-BOS)",
+      "naicsCode": "561210",
+      "tradeLabel": "Facilities Support Services",
+      "noticeType": "Presolicitation",
+      "setAside": "NONE",
+      "setAsideDesc": "No Set aside used",
+      "state": "",
+      "city": "",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2027-01-12",
+      "samUrl": "https://sam.gov/workspace/contract/opp/ad810462985f40a38577b1daf3a3d780/view",
+      "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (NONE)."
+    },
+    {
+      "noticeId": "7670d4afe2bd48ed907c7628333624ca",
       "solicitationNumber": "FA251727QA003",
       "title": "Bldg. 1470 SMART T Power Project",
       "naicsCode": "238210",
@@ -1613,27 +1715,10 @@
       "state": "CO",
       "city": "Colorado Springs",
       "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-12-19",
+      "postedDate": "2026-12-21",
       "responseDeadline": "2027-01-13",
-      "samUrl": "https://sam.gov/workspace/contract/opp/cccadfb610094a32a5f6523ab1de13fd/view",
+      "samUrl": "https://sam.gov/workspace/contract/opp/7670d4afe2bd48ed907c7628333624ca/view",
       "aiSummary": "Electrical & Wiring solicitation from DEPT OF DEFENSE in Colorado Springs, CO (SBA)."
-    },
-    {
-      "noticeId": "5fbc70010b5e4f8497be6bc0ec35feec",
-      "solicitationNumber": "W9128F27QA018",
-      "title": "Gavins Point Admin/Visitor Center Cleaning Contract",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Solicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "SD",
-      "city": "Yankton",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-12-17",
-      "responseDeadline": "2027-01-14",
-      "samUrl": "https://sam.gov/workspace/contract/opp/5fbc70010b5e4f8497be6bc0ec35feec/view",
-      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in Yankton, SD (SBA)."
     },
     {
       "noticeId": "acb3432e995a460b99e663ca955a79e8",
@@ -1685,6 +1770,23 @@
       "responseDeadline": "2027-01-14",
       "samUrl": "https://sam.gov/workspace/contract/opp/869b10e5a857434f83282ef8bbb85d8b/view",
       "aiSummary": "Facilities Support Services solicitation from VETERANS AFFAIRS, DEPARTMENT OF in Augusta (SDVOSBC)."
+    },
+    {
+      "noticeId": "0a1cb53ccf8c4824bfad77625fce81f2",
+      "solicitationNumber": "W9128F27QA018",
+      "title": "Gavins Point Admin/Visitor Center Cleaning Contract",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "SD",
+      "city": "Yankton",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2027-01-14",
+      "samUrl": "https://sam.gov/workspace/contract/opp/0a1cb53ccf8c4824bfad77625fce81f2/view",
+      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in Yankton, SD (SBA)."
     },
     {
       "noticeId": "d64f6f93b9464397ba065397fcc6136c",
@@ -1925,6 +2027,23 @@
       "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
+      "noticeId": "11159096ac214f2597e842a1fac76a08",
+      "solicitationNumber": "19TH2527Q0003",
+      "title": "Request for Quotation for Building Automation System Preventive Maintenance Service",
+      "naicsCode": "561210",
+      "tradeLabel": "Facilities Support Services",
+      "noticeType": "Solicitation",
+      "setAside": "NONE",
+      "setAsideDesc": "No Set aside used",
+      "state": "TH-50",
+      "city": "",
+      "agency": "STATE, DEPARTMENT OF",
+      "postedDate": "2026-12-20",
+      "responseDeadline": "2027-01-15",
+      "samUrl": "https://sam.gov/workspace/contract/opp/11159096ac214f2597e842a1fac76a08/view",
+      "aiSummary": "Facilities Support Services solicitation from STATE, DEPARTMENT OF in TH-50 (NONE)."
+    },
+    {
       "noticeId": "9d05dce3d74c425d8bae893d6c6c28bd",
       "solicitationNumber": "140PP027Q0073",
       "title": "11709 BADL REPLACE FIRE SUPPRESSION #30",
@@ -2010,23 +2129,6 @@
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (Open competition)."
     },
     {
-      "noticeId": "91eeac52727a452897adfa3357c68817",
-      "solicitationNumber": "140A1627Q0113",
-      "title": "Z--Rosebud Agency HVAC Upgrade",
-      "naicsCode": "238220",
-      "tradeLabel": "Plumbing, Heating & HVAC",
-      "noticeType": "Solicitation",
-      "setAside": "ISBEE",
-      "setAsideDesc": "Indian Small Business Economic Enterprise",
-      "state": "",
-      "city": "",
-      "agency": "INTERIOR, DEPARTMENT OF THE",
-      "postedDate": "2026-11-20",
-      "responseDeadline": "2027-01-20",
-      "samUrl": "https://sam.gov/workspace/contract/opp/91eeac52727a452897adfa3357c68817/view",
-      "aiSummary": "Plumbing, Heating & HVAC solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (ISBEE)."
-    },
-    {
       "noticeId": "e95de9b5f7ac41d39f35ab29f6d651b6",
       "solicitationNumber": "697DCK-27-R-00064",
       "title": "Albuquerque ARTCC - Cooling Tower Secondary Water Source",
@@ -2059,6 +2161,23 @@
       "responseDeadline": "2027-01-20",
       "samUrl": "https://sam.gov/workspace/contract/opp/d7f00e100f46416baef31c82c40b0cd3/view",
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Buffalo, NY (Open competition)."
+    },
+    {
+      "noticeId": "ca22bcc36c4a4458b847cbc960d6a83b",
+      "solicitationNumber": "W912C327QA001",
+      "title": "Electrical Substation Maintenance and Repairs",
+      "naicsCode": "238210",
+      "tradeLabel": "Electrical & Wiring",
+      "noticeType": "Solicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "PR",
+      "city": "Fort Buchanan",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "2027-01-21",
+      "samUrl": "https://sam.gov/workspace/contract/opp/ca22bcc36c4a4458b847cbc960d6a83b/view",
+      "aiSummary": "Electrical & Wiring solicitation from DEPT OF DEFENSE in Fort Buchanan, PR (SBA)."
     },
     {
       "noticeId": "bf759920a4bb4b9b9b2bf2a99a114c99",
@@ -2401,23 +2520,6 @@
       "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (SDVOSBC)."
     },
     {
-      "noticeId": "23f9334ee7da40d7b6475bb7ec55cffc",
-      "solicitationNumber": "W912WJ27QA014",
-      "title": "Janitorial Services, Recruiting Centers, Waterville and Bangor, ME",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Presolicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "ME",
-      "city": "Waterville",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-12-01",
-      "responseDeadline": "",
-      "samUrl": "https://sam.gov/workspace/contract/opp/23f9334ee7da40d7b6475bb7ec55cffc/view",
-      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in Waterville, ME (SBA)."
-    },
-    {
       "noticeId": "d769bec0541c47e38f7b38d19610b662",
       "solicitationNumber": "W912WJ27QA015",
       "title": "Office Janitorial Services, Otter Brook Lake and Surry Mountain Lake, Keene and Surry, NH",
@@ -2469,23 +2571,6 @@
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
-      "noticeId": "4929b1063b1d4f9a86be56697f4b62aa",
-      "solicitationNumber": "W912WJ27QA016",
-      "title": "Janitorial Services, Recruiting Centers, 3 locations in Maine",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Presolicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "",
-      "city": "",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-12-04",
-      "responseDeadline": "",
-      "samUrl": "https://sam.gov/workspace/contract/opp/4929b1063b1d4f9a86be56697f4b62aa/view",
-      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
-    },
-    {
       "noticeId": "ec4b0ba7deed48ce8b7d164962efc657",
       "solicitationNumber": "W912WJ27QA018",
       "title": "Janitorial Services, Recruiting Centers, NH and VT",
@@ -2535,6 +2620,40 @@
       "responseDeadline": "",
       "samUrl": "https://sam.gov/workspace/contract/opp/ca5a1b22814442cda76e8292350092b3/view",
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in Camp Lejeune, NC (SBA)."
+    },
+    {
+      "noticeId": "85f2f8b7fcda43e6864c316ebf378d88",
+      "solicitationNumber": "W912WJ27QA016",
+      "title": "Janitorial Services, Recruiting Centers, 3 locations in Maine",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Presolicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "",
+      "city": "",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "",
+      "samUrl": "https://sam.gov/workspace/contract/opp/85f2f8b7fcda43e6864c316ebf378d88/view",
+      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
+    },
+    {
+      "noticeId": "6ca38de9d18d4dccb9e3bb1b41480975",
+      "solicitationNumber": "W912WJ27QA014",
+      "title": "Janitorial Services, Recruiting Centers, Waterville and Bangor, ME",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Presolicitation",
+      "setAside": "SBA",
+      "setAsideDesc": "Small Business Set Aside - Total",
+      "state": "ME",
+      "city": "Waterville",
+      "agency": "DEPT OF DEFENSE",
+      "postedDate": "2026-12-21",
+      "responseDeadline": "",
+      "samUrl": "https://sam.gov/workspace/contract/opp/6ca38de9d18d4dccb9e3bb1b41480975/view",
+      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in Waterville, ME (SBA)."
     }
   ]
 }
