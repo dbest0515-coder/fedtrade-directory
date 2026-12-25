@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T17:03:56Z",
+  "updatedAt": "2026-12-25T17:05:53Z",
   "isSampleData": false,
-  "totalActive": 159,
+  "totalActive": 158,
   "bids": [
     {
       "noticeId": "2514f79758bd46e79e361b12b61e2bbb",
@@ -1313,6 +1313,23 @@
       "aiSummary": "Facilities Support Services solicitation from ENVIRONMENTAL PROTECTION AGENCY in Research Triangle Park, NC (Open competition)."
     },
     {
+      "noticeId": "77cfa45a0014429d90d3a5ebd80b4566",
+      "solicitationNumber": "140LL027Q0065",
+      "title": "S--Henry Mountains Field Station Recreation Site Cleaning Services",
+      "naicsCode": "561720",
+      "tradeLabel": "Janitorial Services",
+      "noticeType": "Presolicitation",
+      "setAside": "",
+      "setAsideDesc": "",
+      "state": "",
+      "city": "",
+      "agency": "INTERIOR, DEPARTMENT OF THE",
+      "postedDate": "2026-12-24",
+      "responseDeadline": "2027-01-08",
+      "samUrl": "https://sam.gov/workspace/contract/opp/77cfa45a0014429d90d3a5ebd80b4566/view",
+      "aiSummary": "Janitorial Services solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (Open competition)."
+    },
+    {
       "noticeId": "b78a5d52168747e6b2d5d4de670107b4",
       "solicitationNumber": "W912BV27QA013",
       "title": "Texoma Custodial Services Buncombe Creek, Caney Creek, Juniper Point",
@@ -1942,23 +1959,6 @@
       "aiSummary": "Plumbing, Heating & HVAC solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
-      "noticeId": "bbd8062e8a31491ba2325672df3c8d0f",
-      "solicitationNumber": "140LL027Q0054",
-      "title": "Henry Mountains Field Station Recreation Site Clea",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Solicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "",
-      "city": "",
-      "agency": "INTERIOR, DEPARTMENT OF THE",
-      "postedDate": "2026-12-23",
-      "responseDeadline": "2027-01-15",
-      "samUrl": "https://sam.gov/workspace/contract/opp/bbd8062e8a31491ba2325672df3c8d0f/view",
-      "aiSummary": "Janitorial Services solicitation from INTERIOR, DEPARTMENT OF THE in US Federal Facility (SBA)."
-    },
-    {
       "noticeId": "01236ae49fa24e1091767a1523c5363b",
       "solicitationNumber": "W912DQ27QA028",
       "title": "Janitorial Services for Long Branch Visitors Center and Project Office Area in Macon MO",
@@ -2518,23 +2518,6 @@
       "responseDeadline": "2027-03-01",
       "samUrl": "https://sam.gov/workspace/contract/opp/3139fb66e9dc4919b76a4025b0f95e54/view",
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
-    },
-    {
-      "noticeId": "7802a2a5855f4f04aeac78580c93f6c3",
-      "solicitationNumber": "36C25227R0018",
-      "title": "Y1DZ--PROJECT: 556-24-114 Update and Replace Remaining ATS's",
-      "naicsCode": "238210",
-      "tradeLabel": "Electrical & Wiring",
-      "noticeType": "Presolicitation",
-      "setAside": "SDVOSBC",
-      "setAsideDesc": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
-      "state": "",
-      "city": "",
-      "agency": "VETERANS AFFAIRS, DEPARTMENT OF",
-      "postedDate": "2026-11-24",
-      "responseDeadline": "",
-      "samUrl": "https://sam.gov/workspace/contract/opp/7802a2a5855f4f04aeac78580c93f6c3/view",
-      "aiSummary": "Electrical & Wiring solicitation from VETERANS AFFAIRS, DEPARTMENT OF in US Federal Facility (SDVOSBC)."
     },
     {
       "noticeId": "d769bec0541c47e38f7b38d19610b662",
