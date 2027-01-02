@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-01T17:57:28Z",
+  "updatedAt": "2027-01-02T16:47:24Z",
   "isSampleData": false,
-  "totalActive": 149,
+  "totalActive": 147,
   "bids": [
     {
       "noticeId": "5a561863efe94323a4cdaaaa978325c3",
@@ -36,23 +36,6 @@
       "responseDeadline": "2027-01-03",
       "samUrl": "https://sam.gov/workspace/contract/opp/1340c38fb14843669db4840c965326ab/view",
       "aiSummary": "Plumbing, Heating & HVAC solicitation from HOMELAND SECURITY, DEPARTMENT OF in Ilwaco, WA (SBA)."
-    },
-    {
-      "noticeId": "1340351880a843a9bde7f1fba3ef3898",
-      "solicitationNumber": "W911SA27QA053",
-      "title": "Custodial Services for MO015",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Combined Synopsis/Solicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "",
-      "city": "",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-12-02",
-      "responseDeadline": "2027-01-04",
-      "samUrl": "https://sam.gov/workspace/contract/opp/1340351880a843a9bde7f1fba3ef3898/view",
-      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
       "noticeId": "f919a4e786f2491297fb583c25b00f7d",
@@ -2416,23 +2399,6 @@
       "responseDeadline": "",
       "samUrl": "https://sam.gov/workspace/contract/opp/156788e9f43449f585927cd44cd1bd51/view",
       "aiSummary": "Facilities Support Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
-    },
-    {
-      "noticeId": "f8b67b7c71594c278eb718e8c3ef5399",
-      "solicitationNumber": "W912WJ27QA019",
-      "title": "Janitorial Services, Recruiting Centers, Locations in NH and ME",
-      "naicsCode": "561720",
-      "tradeLabel": "Janitorial Services",
-      "noticeType": "Presolicitation",
-      "setAside": "SBA",
-      "setAsideDesc": "Small Business Set Aside - Total",
-      "state": "",
-      "city": "",
-      "agency": "DEPT OF DEFENSE",
-      "postedDate": "2026-12-10",
-      "responseDeadline": "",
-      "samUrl": "https://sam.gov/workspace/contract/opp/f8b67b7c71594c278eb718e8c3ef5399/view",
-      "aiSummary": "Janitorial Services solicitation from DEPT OF DEFENSE in US Federal Facility (SBA)."
     },
     {
       "noticeId": "ca5a1b22814442cda76e8292350092b3",
